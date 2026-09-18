@@ -1,0 +1,352 @@
+{
+  "framework": "ShadowMatrix CDF",
+  "generatedAt": "2026-09-04T00:00:00.000Z",
+  "planMetadata": {
+    "environment": "hybrid",
+    "capabilityLevel": "intermediate",
+    "objectives": [
+      "diversion",
+      "early-warning"
+    ],
+    "frameworkVersion": "0.1.0",
+    "prioritisationMethod": "objective-profile-v1"
+  },
+  "attackMappingsFlat": [
+    "T1003",
+    "T1005",
+    "T1021",
+    "T1039",
+    "T1046",
+    "T1078",
+    "T1119",
+    "T1210",
+    "T1552",
+    "T1570"
+  ],
+  "techniques": [
+    {
+      "id": "SDF-DP01",
+      "name": "Honeypot Placement",
+      "phase": "deploy",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "3-7 days",
+      "costEstimate": "low",
+      "objectiveScore": 10,
+      "mitreTechniqueIds": [
+        "T1021",
+        "T1570",
+        "T1210"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1021",
+          "techniqueName": "Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1570",
+          "techniqueName": "Lateral Tool Transfer",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1210",
+          "techniqueName": "Exploitation of Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Identify placement locations",
+          "description": "Based on the architecture blueprint, identify network segments and subnets where honeypots will provide the best coverage along likely adversary paths.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Select honeypot type",
+          "description": "Choose between low-interaction (port listeners, banner emulators) and high-interaction (full OS, real services) honeypots based on intelligence objectives and resource availability.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Deploy and configure",
+          "description": "Install honeypot systems at designated locations. Configure services, network profiles, and system artifacts to match the expected profile for each location.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Validate monitoring coverage",
+          "description": "Confirm that all honeypot interactions are being captured and forwarded to the monitoring pipeline. Test by generating synthetic interactions.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 5,
+          "title": "Document and communicate",
+          "description": "Document honeypot locations, configurations, and expected alert profiles. Communicate to SOC and IR teams so they can appropriately triage deception alerts.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "hostnames": [
+          "legacy-admin.shadow.test"
+        ],
+        "ipAddresses": [
+          "127.0.0.1"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DP03",
+      "name": "Credential Trap Planting",
+      "phase": "deploy",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "1-3 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 10,
+      "mitreTechniqueIds": [
+        "T1552",
+        "T1078",
+        "T1003"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1552",
+          "techniqueName": "Unsecured Credentials",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1078",
+          "techniqueName": "Valid Accounts",
+          "tactic": "Defense Evasion",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1003",
+          "techniqueName": "OS Credential Dumping",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Identify credential harvesting locations",
+          "description": "Map the locations where adversaries commonly find stored credentials in your environment: config files, environment variables, scripts, documentation, and credential stores.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Create trap credential accounts",
+          "description": "Create accounts in your identity provider that exist solely as traps. These accounts should have enticing names (admin, svc_backup, sa_prod) but no legitimate access.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Plant credentials in harvest locations",
+          "description": "Place trap credentials in the identified locations using formats consistent with how real credentials are stored in your environment.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Configure authentication monitoring",
+          "description": "Set up monitoring on the identity provider to alert immediately when trap credentials are used for authentication, regardless of success or failure.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "userAccounts": [
+          "corp\\svc-legacy-backup"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DP06",
+      "name": "Trap Document Seeding",
+      "phase": "deploy",
+      "difficulty": "foundational",
+      "detectionValue": "high",
+      "timeToImplement": "1-2 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 10,
+      "mitreTechniqueIds": [
+        "T1005",
+        "T1039",
+        "T1119"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1005",
+          "techniqueName": "Data from Local System",
+          "tactic": "Collection",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1039",
+          "techniqueName": "Data from Network Shared Drive",
+          "tactic": "Collection",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1119",
+          "techniqueName": "Automated Collection",
+          "tactic": "Collection",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Create enticing documents",
+          "description": "Produce documents with names and content that adversaries find irresistible: network diagrams, password lists, financial reports, M&A plans, customer databases.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Embed tracking mechanisms",
+          "description": "Insert canary tokens, web beacons, or other tracking mechanisms into documents that trigger callbacks when opened.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Distribute to strategic locations",
+          "description": "Place documents on shared drives, cloud storage, user desktops, and email archives. Choose locations that adversaries commonly search during data collection.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Set realistic file metadata",
+          "description": "Adjust file creation dates, modification dates, authors, and version histories to make documents appear organically created rather than planted.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "filePaths": [
+          "C:\\Finance\\Acquisition-Plan.docx"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DT01",
+      "name": "Interaction Tripwire Monitoring",
+      "phase": "detect",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "3-7 days",
+      "costEstimate": "low",
+      "objectiveScore": 9,
+      "mitreTechniqueIds": [
+        "T1046",
+        "T1021"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1046",
+          "techniqueName": "Network Service Discovery",
+          "tactic": "Discovery",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1021",
+          "techniqueName": "Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Deploy network monitoring",
+          "description": "Install network flow monitoring and packet capture on all deception network segments. Capture both metadata and full packet content for high-value interactions.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Configure host-level logging",
+          "description": "Enable comprehensive host logging on all deception assets: system calls, process creation, file access, network connections, and authentication events.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Set up real-time alerting",
+          "description": "Create alert rules that trigger on any interaction with deception assets. Classify alerts by interaction type and potential severity.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Establish alert routing",
+          "description": "Route deception alerts to SOC analysts with appropriate priority. Include enrichment context: which deception asset was contacted, what service was queried, and from what source.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      }
+    }
+  ],
+  "summary": {
+    "totalTechniques": 4,
+    "estimatedCost": "minimal-low",
+    "estimatedTimeWeeks": "1-3",
+    "attackCoverage": 10,
+    "byPhase": [
+      {
+        "phase": "Plan",
+        "count": 0
+      },
+      {
+        "phase": "Prepare",
+        "count": 0
+      },
+      {
+        "phase": "Deploy",
+        "count": 3
+      },
+      {
+        "phase": "Lure",
+        "count": 0
+      },
+      {
+        "phase": "Detect",
+        "count": 1
+      },
+      {
+        "phase": "Analyze",
+        "count": 0
+      },
+      {
+        "phase": "Respond",
+        "count": 0
+      }
+    ]
+  }
+}

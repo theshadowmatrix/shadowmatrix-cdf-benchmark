@@ -1,0 +1,20 @@
+[Unit]
+Description=ShadowMatrix W2 PostgreSQL jsonlog normalizer (rename timestamp -> postgresql_timestamp)
+Documentation=file:/opt/shadowmatrix-wazuh-lab/bin/postgres-jsonlog-normalizer.py
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/shadowmatrix-wazuh-lab/bin/postgres-jsonlog-normalizer.py --input-dir /opt/shadowmatrix-wazuh-lab/logs/postgres --output /opt/shadowmatrix-wazuh-lab/logs/postgres-normalized/events.jsonl --state /opt/shadowmatrix-wazuh-lab/state/postgres-normalizer-state.json --log-file /opt/shadowmatrix-wazuh-lab/logs/postgres-normalizer.log
+Restart=always
+RestartSec=2
+# root is required only to read the container-written jsonlog (uid 70, mode 0644) and
+# to create the normalized file; the normalizer itself performs no privileged action.
+User=root
+Group=root
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

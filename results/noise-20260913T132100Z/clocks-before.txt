@@ -1,0 +1,8 @@
+host    2026-09-13T13:23:27.096Z
+manager 2026-09-13T13:23:41.246Z
+System clock synchronized: yes
+              NTP service: active
+sensor 2026-09-13T13:23:43.234Z
+System clock synchronized: yes
+              NTP service: active
+host    2026-09-13T13:23:42.691Z

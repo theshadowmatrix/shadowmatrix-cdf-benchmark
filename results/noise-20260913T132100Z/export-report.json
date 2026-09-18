@@ -1,0 +1,69 @@
+{
+  "tool": "export_alerts.py",
+  "runId": "noise-20260913T132100Z",
+  "exportedAtUtc": "2026-09-13T13:39:26.237Z",
+  "durationSeconds": 0.07,
+  "host": "wazuh414-dev",
+  "pythonVersion": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "alertsPath": "/var/ossec/logs/alerts/alerts.json",
+  "alertsPaths": [
+    "/var/ossec/logs/alerts/alerts.json"
+  ],
+  "alertsInputs": [
+    {
+      "path": "/var/ossec/logs/alerts/alerts.json",
+      "compressed": false,
+      "sizeBytes": 1842950,
+      "sha256": "4290f6b12d5dbe93f15a33377de2191d9c2f5b20b7b4ea40f16e2dd8780a0199",
+      "contentSha256": "4290f6b12d5dbe93f15a33377de2191d9c2f5b20b7b4ea40f16e2dd8780a0199",
+      "linesScanned": 1204,
+      "kept": 372,
+      "firstTimestampUtc": "2026-09-13T00:20:42.627Z",
+      "lastTimestampUtc": "2026-09-13T13:39:18.239Z"
+    }
+  ],
+  "alertsSizeBytes": 1842950,
+  "alertsSha256": "4290f6b12d5dbe93f15a33377de2191d9c2f5b20b7b4ea40f16e2dd8780a0199",
+  "trialsPath": "/home/vagrant/shadowmatrix-export/noise-20260913T132100Z/noise-events.jsonl",
+  "trialsSha256": "9e6ed43cf8ba5fde7fde5fce7cb908b590b174dd2fa9ed9578ae93c64d466f23",
+  "trialRecords": 184,
+  "filter": {
+    "description": "keep alert iff timestamp within [minStartedAtUtc - pad, maxWindowEndUtc + pad] AND NOT (agent.name == 'cyberwarrior' OR agent.id == '001'); lines written verbatim; input files concatenated in the order given",
+    "timestampField": "timestamp (fallback @timestamp)",
+    "padSeconds": 5,
+    "trialsMinStartedAtUtc": "2026-09-13T13:24:23.272Z",
+    "trialsMaxWindowEndUtc": "2026-09-13T13:35:47.721Z",
+    "lowerBoundUtc": "2026-09-13T13:24:18.272Z",
+    "upperBoundUtc": "2026-09-13T13:35:52.721Z",
+    "excludedAgentName": "cyberwarrior",
+    "excludedAgentId": "001"
+  },
+  "counts": {
+    "totalLinesScanned": 1204,
+    "blankLines": 0,
+    "parseErrors": 0,
+    "missingTimestamp": 0,
+    "badTimestamp": 0,
+    "excludedCyberwarrior": 485,
+    "excludedCyberwarriorInWindow": 0,
+    "excludedOutOfWindow": 347,
+    "excludedBeforeWindow": 200,
+    "excludedAfterWindow": 147,
+    "kept": 372
+  },
+  "coverage": {
+    "firstTimestampUtc": "2026-09-13T00:20:42.627Z",
+    "lastTimestampUtc": "2026-09-13T13:39:18.239Z",
+    "lowerBoundUtc": "2026-09-13T13:24:18.272Z",
+    "upperBoundUtc": "2026-09-13T13:35:52.721Z",
+    "coversRunStart": true,
+    "coversRunEnd": true,
+    "ok": true,
+    "allowCoverageGap": false,
+    "rotationNote": "Wazuh rotates alerts.json daily at 00:00 UTC; if coversRunStart is false, add the rotated file (/var/ossec/logs/alerts/<yyyy>/<Mon>/ossec-alerts-<dd>.json[.gz]) for the run start date as an additional --alerts argument BEFORE alerts.json and rerun"
+  },
+  "outputPath": "/home/vagrant/shadowmatrix-export/noise-20260913T132100Z/raw-alerts.jsonl",
+  "outputSha256": "7a96719ca62bf6b97ccefa217d94fdfab301b25d659bb01f5b81fdb6da0081fe",
+  "outputSizeBytes": 450859,
+  "indexerCheck": "separate tools: export_indexer_alerts.py + reconcile_indexer.py"
+}

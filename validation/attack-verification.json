@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-09-04T18:21:58.088Z",
+  "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
+  "bundleObjectCount": 26086,
+  "activeEnterpriseTechniques": 697,
+  "mappingEntries": 60,
+  "distinctMappedIds": 34,
+  "missing": [],
+  "nameMismatches": [],
+  "status": "PASS"
+}

@@ -1,0 +1,16 @@
+; ShadowMatrix lab zone shadow.test (CONTRACT.md section 3, family W3)
+;   deception: vault-backup.shadow.test  -> 192.168.56.24
+;   control:   intranet-wiki.shadow.test -> 192.168.56.24
+; Installed by provision.sh as /etc/bind/db.shadow.test. Synthetic data only.
+$TTL    300
+$ORIGIN shadow.test.
+@       IN  SOA ns1.shadow.test. hostmaster.shadow.test. (
+                2026091001 ; serial (yyyymmddNN)
+                3600       ; refresh
+                600        ; retry
+                86400      ; expire
+                300 )      ; negative cache TTL
+@               IN  NS  ns1.shadow.test.
+ns1             IN  A   192.168.56.24
+vault-backup    IN  A   192.168.56.24
+intranet-wiki   IN  A   192.168.56.24

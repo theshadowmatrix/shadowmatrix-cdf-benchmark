@@ -1,0 +1,46 @@
+{
+  "host": {
+    "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+    "cpuCores": "8",
+    "dateUtc": "2026-09-13T13:22:42Z",
+    "gitCommitShadowmatrix": "unavailable (git)",
+    "gitCommitWazuhBenchmark": "unavailable (git)",
+    "gitStatusWazuhBenchmarkDirty": "no",
+    "os": "Microsoft Windows 11 Pro 10.0.26200",
+    "ramMB": "32574",
+    "sha256AgentConf": "f96938aaeb537e348745b0c20b4ea966e941d631279d1248bab4af2cde783434",
+    "sha256CalibrationProfile": "fc4412682313f7c0bdd7a12291e1e7d580e948d32b3406c3e078d6ad7dcf4f78",
+    "sha256Decoders": [
+      "562afd4404e2c916fa6b8e9643e57624596ccb3e8f8302c36249833cb7d5df5f  ./shadowmatrix_decoders.xml"
+    ],
+    "sha256GeneratedCdb": [
+      "9b74f7baf922897a5f704b23fec106682637a95e3296a87a916bce6be5a69001  ./compiled-asset-manifest.json",
+      "597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10  ./shadowmatrix-cloud-resources",
+      "e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8  ./shadowmatrix-databases",
+      "c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a  ./shadowmatrix-filepaths",
+      "ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583  ./shadowmatrix-hostnames",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./shadowmatrix-ips",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./shadowmatrix-urls"
+    ],
+    "sha256GeneratedRules": [
+      "f4d4dec7babd8fb16367a503b71bfd845f640e34b82cb9b4c86fd1ee12213ff5  ./logtest-samples/README.md",
+      "da0b3fc3e726bdfbcb86f96541a529b210511b5232215c8beafec391c5fe9ae5  ./logtest-samples/W1-localstack_proxy_json-control.log",
+      "d80007c75978f4dda6fe807460f61b62d9411474324cb6260e7472a69666f700  ./logtest-samples/W1-localstack_proxy_json-positive.log",
+      "81f1d80af5d9f4a3f11e12cffce709af2cfe33b064224fd528a72b14bf8eb6e8  ./logtest-samples/W2-postgresql_jsonlog-control.log",
+      "1b8dcf8afa41e220862d4b74da921604345607f3c0bf1c9abedc691af22d7994  ./logtest-samples/W2-postgresql_jsonlog-positive.log",
+      "d8810d7dd760bffa6055531c7bfff10cbea0e08fa846291cc6e57e1c88511599  ./logtest-samples/W3-bind9_querylog-control.log",
+      "943530128f4dc6b35a9c29d684232f0f5044db71893db53d768778ba6bef2626  ./logtest-samples/W3-bind9_querylog-positive.log",
+      "f150db98403366c176f4e57e98eda92c853d24a37691378364fa239bf2a877e6  ./logtest-samples/W4-wazuh_fim-control.log",
+      "c3879462ed182ebcef6b94a4f2234dbddc1e13eab3664f027749d135a009baf2  ./logtest-samples/W4-wazuh_fim-positive.log",
+      "7130051dbaae0e1b7233b357b10fbfd52f44fc451302f9af8d15174a929ee8c7  ./logtest-samples/W5-linux_auditd-control.log",
+      "d16eaa707325cbb54cd9bf54df85ab91d0ab202c0d59b361a1c6c6f5efe849a7  ./logtest-samples/W5-linux_auditd-positive.log",
+      "f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f  ./shadowmatrix_rules.xml"
+    ],
+    "sha256MinimalPlan": "3752dd3d65271cf0d6099039ee8727639e5d67aec99c22609e064981947f095e",
+    "sha256SensorProvision": "b9a4a8d6021b736f24c5bdf67b67f842e8db646f4f53c9bd43fafc4f568f5390",
+    "sha256TrialManifest": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce",
+    "vagrant": "Vagrant 2.4.9",
+    "virtualbox": "7.2.6r172322"
+  },
+  "recordedAtUtc": "2026-09-13T13:22:54Z"
+}

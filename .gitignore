@@ -1,0 +1,31 @@
+# Local and virtual-machine state
+.vagrant/
+*.vdi
+*.vbox
+*.vbox-prev
+
+# Secrets and credentials
+client.keys
+sslmanager.key
+*.pem
+*.key
+*.pfx
+*.p12
+*credentials*
+*secret*
+.env
+.env.*
+
+# Python and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+*.swp
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+

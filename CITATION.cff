@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the associated article and this release."
+title: "ShadowMatrix CDF benchmark and reproducibility package"
+type: software
+authors:
+  - family-names: "Idowu"
+    given-names: "Samson"
+    email: "samson@theshadowmatrix.org"
+    affiliation: "ShadowMatrix CDF, Abuja, Nigeria"
+    orcid: "https://orcid.org/0009-0004-7539-0338"
+  - family-names: "Ofuka"
+    given-names: "Abung"
+    email: "Abungo@students.ufairfax.edu"
+    affiliation: "Department of Information Assurance and Computer Science Engineering, University of Fairfax, United States"
+    orcid: "https://orcid.org/0009-0006-7130-1400"
+  - family-names: "Onyia-Odike"
+    given-names: "Ifeanyi"
+    email: "ifeanyi@theshadowmatrix.org"
+    affiliation: "ShadowMatrix CDF, Lagos, Nigeria"
+    orcid: "https://orcid.org/0009-0009-1759-1736"
+  - family-names: "Bassey"
+    given-names: "Christian"
+    email: "chris@theshadowmatrix.org"
+    affiliation: "ShadowMatrix CDF, Prague, Czech Republic"
+    orcid: "https://orcid.org/0009-0001-1589-1374"
+repository-code: "https://github.com/theshadowmatrix/shadowmatrix-cdf-benchmark"
+url: "https://www.theshadowmatrix.org/"
+version: "v1.0-jcp-submission"
+date-released: "2026-09-17"
+license: "Apache-2.0"
+keywords:
+  - cyber deception
+  - honeypots
+  - MITRE ATT&CK
+  - Wazuh
+  - SIEM
+  - reproducibility
+abstract: "Benchmark protocols, minimal inputs, planner-to-Wazuh adapter, generated Wazuh lists and rules, Vagrant laboratory definitions, scoring and reconciliation scripts, static-validation outputs, and measured evidence for the accepted primary run wazuh-20260911T065500Z and the predeclared benign-traffic run noise-20260913T132100Z reported in the article ShadowMatrix CDF: A Lifecycle Framework for Planning Cyber-Deception Operations."

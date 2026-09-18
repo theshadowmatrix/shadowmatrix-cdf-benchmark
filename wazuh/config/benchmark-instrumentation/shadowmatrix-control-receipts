@@ -1,0 +1,5 @@
+/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt:bind-w5-audit-001
+/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt:bind-w4-fim-001
+/shadowmatrix-public-assets/readme.txt:bind-w1-s3-001
+control_app_config:bind-w2-pg-001
+intranet-wiki.shadow.test:bind-w3-dns-001

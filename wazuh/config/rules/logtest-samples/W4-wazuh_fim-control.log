@@ -1,0 +1,1 @@
+UNCALIBRATED: syscheck events cannot be replayed through wazuh-logtest as plain text; calibration must capture the alert JSON for file /opt/shadowmatrix-wazuh-lab/fim/control-notes.txt from alerts.json and record it here.

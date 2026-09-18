@@ -1,0 +1,1 @@
+{"shadowmatrix_sensor":"localstack_proxy_json","time_iso8601":"2026-09-10T21:14:25+00:00","remote_addr":"172.18.0.1","request_method":"HEAD","request_path":"/shadowmatrix-finance-decoy/acquisition-plan.pdf","request_uri":"/shadowmatrix-finance-decoy/acquisition-plan.pdf","host":"127.0.0.1","status":"200","body_bytes_sent":"0","upstream_status":"200"}

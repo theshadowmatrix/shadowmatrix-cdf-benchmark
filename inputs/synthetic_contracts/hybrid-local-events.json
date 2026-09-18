@@ -1,0 +1,58 @@
+[
+  {
+    "eventId": "hybrid-positive-host",
+    "scenario": "hybrid-local",
+    "source": "http-decoy",
+    "action": "GET /admin",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "host",
+        "value": "legacy-admin.shadow.test"
+      }
+    ]
+  },
+  {
+    "eventId": "hybrid-positive-file",
+    "scenario": "hybrid-local",
+    "source": "file-tripwire",
+    "action": "FileRead",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "file",
+        "value": "C:\\Finance\\Acquisition-Plan.docx"
+      }
+    ]
+  },
+  {
+    "eventId": "hybrid-negative-host",
+    "scenario": "hybrid-local",
+    "source": "http-control",
+    "action": "GET /health",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "host",
+        "value": "intranet.shadow.test"
+      }
+    ]
+  },
+  {
+    "eventId": "hybrid-negative-file",
+    "scenario": "hybrid-local",
+    "source": "file-control",
+    "action": "FileRead",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "file",
+        "value": "C:\\Public\\handbook.pdf"
+      }
+    ]
+  }
+]

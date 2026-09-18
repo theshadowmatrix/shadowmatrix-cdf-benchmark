@@ -1,0 +1,78 @@
+{
+  "adapter": "compile-plan-to-wazuh",
+  "adapterVersion": "1.0.0",
+  "compileWallClockSeconds": 0.061401,
+  "compiledAtUtc": "2026-09-11T06:34:15Z",
+  "counts": {
+    "bindings": 5,
+    "cdbEntriesPerList": {
+      "shadowmatrix-cloud-resources": 1,
+      "shadowmatrix-databases": 1,
+      "shadowmatrix-filepaths": 2,
+      "shadowmatrix-hostnames": 1,
+      "shadowmatrix-ips": 0,
+      "shadowmatrix-urls": 0
+    },
+    "controlsChecked": 5,
+    "controlsInCdb": 0,
+    "manifestFamilies": 5,
+    "rules": 5,
+    "techniques": 4
+  },
+  "inputs": {
+    "calibrationProfile": {
+      "calibrated": true,
+      "calibratedAtUtc": "2026-09-10T21:24:00Z",
+      "path": "<HOST_USER_HOME>\\Documents\\shadowmatrix\\wazuh-benchmark\\adapter\\calibration-profile.json",
+      "sha256": "fc4412682313f7c0bdd7a12291e1e7d580e948d32b3406c3e078d6ad7dcf4f78"
+    },
+    "manifestSchema": {
+      "path": "<HOST_USER_HOME>\\Documents\\shadowmatrix\\wazuh-benchmark\\schemas\\trial-manifest-v1.schema.json",
+      "sha256": "d686e65e585be728557eeb8ef30e4903a0b5ca98d4ce14522b686b529833b2c5"
+    },
+    "plan": {
+      "path": "<HOST_USER_HOME>\\Documents\\shadowmatrix\\wazuh-benchmark\\inputs\\minimal-plan.json",
+      "sha256": "3752dd3d65271cf0d6099039ee8727639e5d67aec99c22609e064981947f095e"
+    },
+    "planSchema": {
+      "path": "<HOST_USER_HOME>\\Documents\\shadowmatrix\\wazuh-benchmark\\schemas\\minimal-plan-wazuh-v1.schema.json",
+      "sha256": "651d3e365726a8b22401eed1f4703cd82df8faf14c903c1fbfcc2a2b98088007"
+    },
+    "trialManifest": {
+      "path": "<HOST_USER_HOME>\\Documents\\shadowmatrix\\wazuh-benchmark\\inputs\\trial-manifest.json",
+      "sha256": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce"
+    }
+  },
+  "outputs": {
+    "cdb/compiled-asset-manifest.json": "9b74f7baf922897a5f704b23fec106682637a95e3296a87a916bce6be5a69001",
+    "cdb/shadowmatrix-cloud-resources": "597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10",
+    "cdb/shadowmatrix-databases": "e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8",
+    "cdb/shadowmatrix-filepaths": "c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a",
+    "cdb/shadowmatrix-hostnames": "ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583",
+    "cdb/shadowmatrix-ips": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cdb/shadowmatrix-urls": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checksums.sha256": "36ee4d2ecf48efb31ce7d984995d9c0d1b65a47bab3d95f0d7211f8eaa66d4a3",
+    "rules/logtest-samples/README.md": "f4d4dec7babd8fb16367a503b71bfd845f640e34b82cb9b4c86fd1ee12213ff5",
+    "rules/logtest-samples/W1-localstack_proxy_json-control.log": "da0b3fc3e726bdfbcb86f96541a529b210511b5232215c8beafec391c5fe9ae5",
+    "rules/logtest-samples/W1-localstack_proxy_json-positive.log": "d80007c75978f4dda6fe807460f61b62d9411474324cb6260e7472a69666f700",
+    "rules/logtest-samples/W2-postgresql_jsonlog-control.log": "81f1d80af5d9f4a3f11e12cffce709af2cfe33b064224fd528a72b14bf8eb6e8",
+    "rules/logtest-samples/W2-postgresql_jsonlog-positive.log": "1b8dcf8afa41e220862d4b74da921604345607f3c0bf1c9abedc691af22d7994",
+    "rules/logtest-samples/W3-bind9_querylog-control.log": "d8810d7dd760bffa6055531c7bfff10cbea0e08fa846291cc6e57e1c88511599",
+    "rules/logtest-samples/W3-bind9_querylog-positive.log": "943530128f4dc6b35a9c29d684232f0f5044db71893db53d768778ba6bef2626",
+    "rules/logtest-samples/W4-wazuh_fim-control.log": "f150db98403366c176f4e57e98eda92c853d24a37691378364fa239bf2a877e6",
+    "rules/logtest-samples/W4-wazuh_fim-positive.log": "c3879462ed182ebcef6b94a4f2234dbddc1e13eab3664f027749d135a009baf2",
+    "rules/logtest-samples/W5-linux_auditd-control.log": "7130051dbaae0e1b7233b357b10fbfd52f44fc451302f9af8d15174a929ee8c7",
+    "rules/logtest-samples/W5-linux_auditd-positive.log": "d16eaa707325cbb54cd9bf54df85ab91d0ab202c0d59b361a1c6c6f5efe849a7",
+    "rules/shadowmatrix_rules.xml": "f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f"
+  },
+  "pythonVersion": "3.12.0",
+  "ruleIds": [
+    110100,
+    110110,
+    110120,
+    110130,
+    110140
+  ],
+  "schemaBackend": "builtin",
+  "warnings": []
+}

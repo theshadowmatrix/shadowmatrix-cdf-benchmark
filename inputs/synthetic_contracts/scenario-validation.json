@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-09-04T18:21:50.549Z",
+  "validationType": "synthetic contract validation",
+  "warning": "These results must not be reported as empirical cyber-range results.",
+  "scenarios": [
+    {
+      "scenario": "aws-localstack",
+      "environment": "cloud-aws",
+      "boundary": "AWS APIs are emulated by LocalStack; no claim is made about AWS control-plane fidelity or production deployment.",
+      "planTechniques": [
+        "SDF-DP02",
+        "SDF-DP03",
+        "SDF-DT02"
+      ],
+      "events": 4,
+      "truePositive": 2,
+      "trueNegative": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "scenario": "gcp-localgcp",
+      "environment": "cloud-gcp",
+      "boundary": "Google Cloud APIs are emulated by LocalGCP; no claim is made about GCP IAM, control-plane, latency, or production fidelity.",
+      "planTechniques": [
+        "SDF-DP02",
+        "SDF-DP03",
+        "SDF-DT02"
+      ],
+      "events": 4,
+      "truePositive": 2,
+      "trueNegative": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "scenario": "azure-local",
+      "environment": "cloud-azure",
+      "boundary": "Azure Blob Storage is emulated by Azurite by default. LocalStack for Azure requires an auth token and is an optional profile; neither path validates Azure production fidelity.",
+      "planTechniques": [
+        "SDF-DP02",
+        "SDF-DP03",
+        "SDF-DT02"
+      ],
+      "events": 4,
+      "truePositive": 2,
+      "trueNegative": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "scenario": "hybrid-local",
+      "environment": "hybrid",
+      "boundary": "The hybrid scenario uses isolated local containers and synthetic enterprise identifiers; it does not reproduce a production directory or WAN.",
+      "planTechniques": [
+        "SDF-DP01",
+        "SDF-DP03",
+        "SDF-DP06",
+        "SDF-DT01"
+      ],
+      "events": 4,
+      "truePositive": 2,
+      "trueNegative": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "scenario": "ot-ics-local",
+      "environment": "ot-ics",
+      "boundary": "The listener emulates a minimal Modbus/TCP response path only; it is not a PLC, safety system, or physical-process validation.",
+      "planTechniques": [
+        "SDF-PR03",
+        "SDF-DP01",
+        "SDF-DP02",
+        "SDF-DT01"
+      ],
+      "events": 4,
+      "truePositive": 2,
+      "trueNegative": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "eventId": "aws-positive-s3",
+    "scenario": "aws-localstack",
+    "source": "localstack-s3",
+    "action": "GetObject",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "s3://shadowmatrix-finance-decoy/Q4-plan.xlsx"
+      }
+    ]
+  },
+  {
+    "eventId": "aws-positive-secret",
+    "scenario": "aws-localstack",
+    "source": "localstack-secretsmanager",
+    "action": "GetSecretValue",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/finance/db-password"
+      },
+      {
+        "type": "account",
+        "value": "svc-shadow-backup"
+      }
+    ]
+  },
+  {
+    "eventId": "aws-negative-s3",
+    "scenario": "aws-localstack",
+    "source": "localstack-s3",
+    "action": "GetObject",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "url",
+        "value": "s3://public-assets/readme.txt"
+      }
+    ]
+  },
+  {
+    "eventId": "aws-negative-account",
+    "scenario": "aws-localstack",
+    "source": "localstack-iam",
+    "action": "GetUser",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "account",
+        "value": "ordinary-developer"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "eventId": "gcp-positive-object",
+    "scenario": "gcp-localgcp",
+    "source": "localgcp-storage",
+    "action": "objects.get",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "gs://shadowmatrix-finance-decoy-gcp/Q4-plan.xlsx"
+      }
+    ]
+  },
+  {
+    "eventId": "gcp-positive-secret",
+    "scenario": "gcp-localgcp",
+    "source": "localgcp-secretmanager",
+    "action": "access",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "projects/shadowmatrix-lab/secrets/prod-finance-password"
+      },
+      {
+        "type": "account",
+        "value": "svc-shadow-gcp-backup"
+      }
+    ]
+  },
+  {
+    "eventId": "gcp-negative-object",
+    "scenario": "gcp-localgcp",
+    "source": "localgcp-storage",
+    "action": "objects.get",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "url",
+        "value": "gs://public-assets/readme.txt"
+      }
+    ]
+  },
+  {
+    "eventId": "gcp-negative-account",
+    "scenario": "gcp-localgcp",
+    "source": "localgcp-control",
+    "action": "access",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "account",
+        "value": "ordinary-developer"
+      }
+    ]
+  }
+]

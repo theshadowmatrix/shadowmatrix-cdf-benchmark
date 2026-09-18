@@ -1,0 +1,147 @@
+{
+  "profileVersion": "1.0.0",
+  "calibrated": true,
+  "calibratedAtUtc": "2026-09-10T21:24:00Z",
+  "notes": [
+    "CALIBRATED 2026-09-10 against Wazuh manager v4.14.7 (rc1) and wazuh-agent 4.14.7-1 on the sensor VM (results/calibration/20260910T211629Z/). Every parentCondition, fieldCondition and listField below was confirmed by a real end-to-end event: the recorded archives.json/alerts.json lines show decoder and rule ids as follows. W1: decoder json, data.request_path, rule 110100. W2: decoder json, data.dbname, agent label present as TOP-LEVEL key data.shadowmatrix_sensor (confirmed), rule 110110 (4 alerts per connect+select trial: authentication, authorized, statement, disconnect). W3: decoder shadowmatrix-bind9-querylog (custom, config/decoders/), data.url == qname without trailing dot, rule 110120. W4: decoder syscheck_integrity_changed, parent 550 only (551/552 do not exist in 4.14.7: analysisd -t warning 7617), syscheck.path, rule 110130 (3 alerts per two-modification trial). W5: decoder auditd, audit.key == shadowmatrix_read despite enriched records (the trailer is a separate token), audit.file.name absolute path, rule 110140 (1 alert per read).",
+    "Every parentCondition, fieldConditions entry, listField, actionField and logtestSamples value is a guess that calibration (design section 10) must confirm or replace.",
+    "The adapter reads decoded field names ONLY from this file; it never hardcodes them.",
+    "fieldConditions values are Wazuh <field> regex bodies (default osregex type); they are anchored with ^...$ so a substring cannot match.",
+    "W3 (review fix, pre-calibration): the lab writes the BIND query log to a FILE channel with print-time and no syslog header (lab/linux-sensor/dns/named.conf.options), so the stock 'named' decoder (anchored on program_name ^named) and every 121xx stock rule, including 12108 'query cache denied', are unreachable for these lines. The initial guess is therefore the custom decoder config/decoders/shadowmatrix_decoders.xml (decoder shadowmatrix-bind9-querylog, fields srcip,url,query_type) and parentCondition {type: decoded_as, value: shadowmatrix-bind9-querylog}; that decoder MUST be deployed (deploy dir decoders/) whenever the W3 rule is deployed. Calibration must run the captured query.log line through wazuh-logtest and confirm decoder.name == shadowmatrix-bind9-querylog and data.url == qname. FALLBACK if the custom decoder does not decode: route category queries to a 'syslog daemon' channel, read journald/syslog in the agent, and set parentCondition to {type: decoded_as, value: named} or {type: if_sid, value: 12100} (NOT 12108).",
+    "W3 listField 'url' is the qname field name exposed by shadowmatrix-bind9-querylog (chosen to equal the stock named-query decoder's field so the fallback needs no listField change); calibration must confirm.",
+    "W2 relies on the agent <localfile><label key=\"shadowmatrix_sensor\"> label being visible as a decoded field; if not, drop the fieldConditions entry for W2 and use a decoder-level condition instead.",
+    "W2 INDEXING FIX (2026-09-11): PostgreSQL jsonlog's top-level \"timestamp\" collided with the Wazuh index template's date mapping for data.timestamp and every W2 document was rejected by the indexer. The sensor now runs shadowmatrix-postgres-normalizer.service, which renames ONLY that top-level key to \"postgresql_timestamp\" (value preserved) into logs/postgres-normalized/events.jsonl; the agent monitors only that file. The original jsonlog is kept unchanged for provenance. The W2 logtestSamples below use the normalized key. This does not change the rule's dbname condition.",
+    "W2 CALIBRATION REQUIREMENT: config/manager/deploy-ruleset.sh injects shadowmatrix_sensor into the W2 logtest sample before wazuh-logtest, so a logtest PASS does NOT prove the label assumption. Calibration must capture a real PostgreSQL jsonlog line from /var/ossec/logs/archives/archives.json on the manager, confirm the decoded key name (shadowmatrix_sensor vs labels.shadowmatrix_sensor), replace the W2 logtestSamples with that captured line, and then remove the injection in deploy-ruleset.sh. Fallback that does not depend on labels: a location-based condition on /opt/shadowmatrix-wazuh-lab/logs/postgres/ (the adapter would need a 'location' parentCondition type; not implemented).",
+    "W4 (review fix, pre-calibration): parentCondition widened from 550,553,554 to 550,551,552,553,554 so the stock 'integrity checksum changed again (2nd/3rd time)' rules are covered; harmless if 551/552 never fire. interactions/families/w4.sh modifies the SAME file twice per trial (22 times per run). Calibration must modify the decoy at least 3 times and keep the alerts.json records showing rule 110130 fired every time; record the parent rule.id values observed here.",
+    "W5 CALIBRATION REQUIREMENT: the logtestSamples below are hand-joined, non-enriched SYSCALL/CWD/PATH records without subj=. Ubuntu 24.04 auditd writes ENRICHED records (AppArmor subj=unconfined, \\x1d-separated ARCH=/SYSCALL=/AUID= trailer). Calibration must take the W5 sample from the agent-joined line in archives.json, confirm audit.key == shadowmatrix_read and audit.file.name == the absolute path in wazuh-logtest Phase 2 output, and replace the samples. If the key captures with a trailer, loosen the fieldConditions value to ^shadowmatrix_read (no $) or set log_format = RAW in /etc/audit/auditd.conf on the sensor.",
+    "actionField is null for every sensor: the initial rules do not constrain on action; set actionField and actionValues after calibration if action filtering is required.",
+    "logtestSamples are UNCALIBRATED placeholders in which {value} is replaced by the canonical asset value; replace them with real observed log lines during calibration.",
+    "W3 candidate decoder (config/decoders/shadowmatrix_decoders.xml) regex was changed to '^\\S+ (\\S+)#\\d+ \\S+: query: (\\S+) IN (\\S+) ' (OS_Regex has no backtracking). CALIBRATION: run the W3 positive sample through wazuh-logtest and confirm decoded url == qname exactly (lowercase, no trailing dot) before relying on shadowmatrix-hostnames; if the stock decoder path (journald/syslog channel) is used instead, record that here.",
+    "W1 LocalStack: buckets are created WITHOUT ACLs (BucketOwnerEnforced default in LocalStack >= 3.x rejects --acl public-read). CALIBRATION: on first 'vagrant up' confirm provision.sh self-check 13e reports HTTP 200 for object HEAD on /shadowmatrix-finance-decoy/acquisition-plan.pdf and /shadowmatrix-public-assets/readme.txt through 127.0.0.1:18080; if 403, set LOCALSTACK_OBJECT_OWNERSHIP=ObjectWriter in lab/linux-sensor/containers/localstack-init/01-shadowmatrix-buckets.sh and record it here.",
+    "deploy-ruleset.sh step 4 runs 'wazuh-analysisd -t' as root. CALIBRATION: after step 4 inspect deploy-report-*/lists-after-analysisd-t.txt to learn whether -t compiles .cdb files on 4.14.7 (the script chowns any shadowmatrix-*.cdb to wazuh:wazuh 0660 after step 4 and after the restart regardless); record the observation here.",
+    "deploy-ruleset.sh step 5 now FAILS a sample when the wazuh-logtest transcript has no 'Phase 1' / non-zero exit (previously counted as 'no rule fired' and passed controls spuriously). CALIBRATION: confirm on 4.14.7 that a successful stdin run with -l <location> prints '**Phase 1: Completed pre-decoding.' so genuine samples are not rejected; adjust the grep pattern in run_logtest if the banner text differs.",
+    "Control smoke check 2026-09-10T21:24Z (results/calibration/20260910T211629Z/controls/): all five control commands exit 0; 0 ShadowMatrix (1101xx) alerts referenced any control value; controls produced only generic alerts (FIM 550 for W4 control file; sudo 5402), which the design says are not false positives.",
+    "logtestSamples are now the REAL lines analysisd received (full_log from archives.json) with the asset value replaced by {value}; the W2 sample is the raw jsonlog line without the agent label, which deploy-ruleset.sh injects exactly as logcollector does.",
+    "wazuh-analysisd -t on 4.14.7 DOES compile etc/lists/*.cdb (observed in deploy-report-20260910T210917Z/lists-after-analysisd-t.txt); deploy-ruleset.sh normalises ownership afterwards.",
+    "Wazuh API/dashboard rejects zero-byte CDB lists ('Bad format in CDB list', observed on the dashboard CDB list page 2026-09-10); deploy-ruleset.sh therefore skips empty lists (ips, urls) and adds no <list> entry for them. The adapter still emits all six files for stability."
+  ],
+  "ruleGroupName": "shadowmatrix,",
+  "alertGroups": "shadowmatrix,deception_asset,",
+  "listPathPrefix": "etc/lists/",
+  "listLookup": "match_key",
+  "listNames": {
+    "file_path": "shadowmatrix-filepaths",
+    "cloud_resource": "shadowmatrix-cloud-resources",
+    "database_name": "shadowmatrix-databases",
+    "hostname": "shadowmatrix-hostnames",
+    "ip_address": "shadowmatrix-ips",
+    "url": "shadowmatrix-urls"
+  },
+  "sensors": {
+    "localstack_proxy_json": {
+      "family": "W1",
+      "ruleIdBase": 110100,
+      "ruleIdMax": 110109,
+      "parentCondition": {
+        "type": "decoded_as",
+        "value": "json"
+      },
+      "fieldConditions": [
+        {
+          "name": "shadowmatrix_sensor",
+          "value": "^localstack_proxy_json$"
+        }
+      ],
+      "listField": "request_path",
+      "actionField": null,
+      "actionValues": null,
+      "descriptionTemplate": "ShadowMatrix deception asset {family}: $({field})",
+      "logtestSamples": {
+        "positive": "{\"shadowmatrix_sensor\":\"localstack_proxy_json\",\"time_iso8601\":\"2026-09-10T21:14:25+00:00\",\"remote_addr\":\"172.18.0.1\",\"request_method\":\"HEAD\",\"request_path\":\"{value}\",\"request_uri\":\"{value}\",\"host\":\"127.0.0.1\",\"status\":\"200\",\"body_bytes_sent\":\"0\",\"upstream_status\":\"200\"}",
+        "control": "{\"shadowmatrix_sensor\":\"localstack_proxy_json\",\"time_iso8601\":\"2026-09-10T21:14:25+00:00\",\"remote_addr\":\"172.18.0.1\",\"request_method\":\"HEAD\",\"request_path\":\"{value}\",\"request_uri\":\"{value}\",\"host\":\"127.0.0.1\",\"status\":\"200\",\"body_bytes_sent\":\"0\",\"upstream_status\":\"200\"}"
+      }
+    },
+    "postgresql_jsonlog": {
+      "family": "W2",
+      "ruleIdBase": 110110,
+      "ruleIdMax": 110119,
+      "parentCondition": {
+        "type": "decoded_as",
+        "value": "json"
+      },
+      "fieldConditions": [
+        {
+          "name": "shadowmatrix_sensor",
+          "value": "^postgresql_jsonlog$"
+        }
+      ],
+      "listField": "dbname",
+      "actionField": null,
+      "actionValues": null,
+      "descriptionTemplate": "ShadowMatrix deception asset {family}: $({field})",
+      "logtestSamples": {
+        "positive": "{\"postgresql_timestamp\":\"2026-09-10 21:18:23.975 UTC\",\"user\":\"lab_reader\",\"dbname\":\"{value}\",\"pid\":281,\"remote_host\":\"127.0.0.1\",\"remote_port\":58190,\"session_id\":\"6aa31e9f.119\",\"line_num\":2,\"ps\":\"authentication\",\"session_start\":\"2026-09-10 21:18:23 UTC\",\"vxid\":\"3/69\",\"txid\":0,\"error_severity\":\"LOG\",\"message\":\"connection authenticated: identity=\\\"lab_reader\\\" method=scram-sha-256 (/var/lib/postgresql/data/pg_hba.conf:115)\",\"backend_type\":\"client backend\",\"query_id\":0}",
+        "control": "{\"postgresql_timestamp\":\"2026-09-10 21:18:23.975 UTC\",\"user\":\"lab_reader\",\"dbname\":\"{value}\",\"pid\":281,\"remote_host\":\"127.0.0.1\",\"remote_port\":58190,\"session_id\":\"6aa31e9f.119\",\"line_num\":2,\"ps\":\"authentication\",\"session_start\":\"2026-09-10 21:18:23 UTC\",\"vxid\":\"3/69\",\"txid\":0,\"error_severity\":\"LOG\",\"message\":\"connection authenticated: identity=\\\"lab_reader\\\" method=scram-sha-256 (/var/lib/postgresql/data/pg_hba.conf:115)\",\"backend_type\":\"client backend\",\"query_id\":0}"
+      }
+    },
+    "bind9_querylog": {
+      "family": "W3",
+      "ruleIdBase": 110120,
+      "ruleIdMax": 110129,
+      "parentCondition": {
+        "type": "decoded_as",
+        "value": "shadowmatrix-bind9-querylog"
+      },
+      "fieldConditions": [],
+      "listField": "url",
+      "actionField": null,
+      "actionValues": null,
+      "descriptionTemplate": "ShadowMatrix deception asset {family}: $({field})",
+      "logtestSamples": {
+        "positive": "10-Sep-2026 21:19:34.870 client @0x730e84008e88 127.0.0.1#43236 ({value}): query: {value} IN A +E(0)K (127.0.0.1)",
+        "control": "10-Sep-2026 21:19:34.870 client @0x730e84008e88 127.0.0.1#43236 ({value}): query: {value} IN A +E(0)K (127.0.0.1)"
+      }
+    },
+    "wazuh_fim": {
+      "family": "W4",
+      "ruleIdBase": 110130,
+      "ruleIdMax": 110139,
+      "parentCondition": {
+        "type": "if_sid",
+        "value": "550,553,554"
+      },
+      "fieldConditions": [],
+      "listField": "file",
+      "actionField": null,
+      "actionValues": null,
+      "descriptionTemplate": "ShadowMatrix deception asset {family}: $({field})",
+      "logtestSamples": {
+        "positive": "UNCALIBRATED: syscheck events cannot be replayed through wazuh-logtest as plain text; calibration must capture the alert JSON for file {value} from alerts.json and record it here.",
+        "control": "UNCALIBRATED: syscheck events cannot be replayed through wazuh-logtest as plain text; calibration must capture the alert JSON for file {value} from alerts.json and record it here."
+      }
+    },
+    "linux_auditd": {
+      "family": "W5",
+      "ruleIdBase": 110140,
+      "ruleIdMax": 110149,
+      "parentCondition": {
+        "type": "if_group",
+        "value": "audit"
+      },
+      "fieldConditions": [
+        {
+          "name": "audit.key",
+          "value": "^shadowmatrix_read$"
+        }
+      ],
+      "listField": "audit.file.name",
+      "actionField": null,
+      "actionValues": null,
+      "descriptionTemplate": "ShadowMatrix deception asset {family}: $({field})",
+      "logtestSamples": {
+        "positive": "type=SYSCALL msg=audit(1789075336.384:1940): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=7ffd0c4ecceb a2=0 a3=0 items=1 ppid=17666 pid=17668 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=26 comm=\"cat\" exe=\"/usr/bin/cat\" subj=unconfined key=\"shadowmatrix_read\"\u001dARCH=x86_64 SYSCALL=openat AUID=\"vagrant\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1789075336.384:1940): cwd=\"/home/vagrant/shadowmatrix-lab\" type=PATH msg=audit(1789075336.384:1940): item=0 name=\"{value}\" inode=1180056 dev=fc:00 mode=0100644 ouid=1000 ogid=1000 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"vagrant\" OGID=\"vagrant\" type=PROCTITLE msg=audit(1789075336.384:1940): proctitle=636174002F6F70742F736861646F776D61747269782D77617A75682D6C61622F61756469742F6465636F792D7373682D6261636B75702E6B6579",
+        "control": "type=SYSCALL msg=audit(1789075336.384:1940): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=7ffd0c4ecceb a2=0 a3=0 items=1 ppid=17666 pid=17668 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=26 comm=\"cat\" exe=\"/usr/bin/cat\" subj=unconfined key=\"shadowmatrix_read\"\u001dARCH=x86_64 SYSCALL=openat AUID=\"vagrant\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1789075336.384:1940): cwd=\"/home/vagrant/shadowmatrix-lab\" type=PATH msg=audit(1789075336.384:1940): item=0 name=\"{value}\" inode=1180056 dev=fc:00 mode=0100644 ouid=1000 ogid=1000 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"vagrant\" OGID=\"vagrant\" type=PROCTITLE msg=audit(1789075336.384:1940): proctitle=636174002F6F70742F736861646F776D61747269782D77617A75682D6C61622F61756469742F6465636F792D7373682D6261636B75702E6B6579"
+      }
+    }
+  }
+}

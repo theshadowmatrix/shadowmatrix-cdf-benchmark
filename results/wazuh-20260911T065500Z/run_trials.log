@@ -1,0 +1,211 @@
+[1/105] W1-WARMUP warmup :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T06:57:21.573Z
+[2/105] W1-001 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T06:58:21.612Z
+[3/105] W1-002 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T06:59:21.641Z
+[4/105] W1-003 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:00:21.706Z
+[5/105] W1-004 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:01:21.763Z
+[6/105] W1-005 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:02:21.797Z
+[7/105] W1-006 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:03:21.836Z
+[8/105] W1-007 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:04:21.868Z
+[9/105] W1-008 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:05:21.895Z
+[10/105] W1-009 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:06:21.923Z
+[11/105] W1-010 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:07:21.979Z
+[12/105] W1-011 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:08:22.011Z
+[13/105] W1-012 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:09:22.049Z
+[14/105] W1-013 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:10:22.079Z
+[15/105] W1-014 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:11:22.104Z
+[16/105] W1-015 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:12:22.137Z
+[17/105] W1-016 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:13:22.167Z
+[18/105] W1-017 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:14:22.212Z
+[19/105] W1-018 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh control
+    waiting alert window until 2026-09-11T07:15:22.248Z
+[20/105] W1-019 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:16:22.291Z
+[21/105] W1-020 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w1.sh positive
+    waiting alert window until 2026-09-11T07:17:22.325Z
+[22/105] W2-WARMUP warmup :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:18:22.548Z
+[23/105] W2-001 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:19:22.747Z
+[24/105] W2-002 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:20:23.041Z
+[25/105] W2-003 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:21:23.243Z
+[26/105] W2-004 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:22:23.973Z
+[27/105] W2-005 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:23:24.199Z
+[28/105] W2-006 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:24:24.464Z
+[29/105] W2-007 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:25:24.691Z
+[30/105] W2-008 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:26:24.866Z
+[31/105] W2-009 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:27:25.060Z
+[32/105] W2-010 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:28:25.415Z
+[33/105] W2-011 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:29:25.612Z
+[34/105] W2-012 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:30:25.816Z
+[35/105] W2-013 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:31:25.972Z
+[36/105] W2-014 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:32:26.229Z
+[37/105] W2-015 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:33:26.406Z
+[38/105] W2-016 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:34:26.613Z
+[39/105] W2-017 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:35:26.790Z
+[40/105] W2-018 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:36:26.977Z
+[41/105] W2-019 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh positive
+    waiting alert window until 2026-09-11T07:37:27.155Z
+[42/105] W2-020 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w2.sh control
+    waiting alert window until 2026-09-11T07:38:27.331Z
+[43/105] W3-WARMUP warmup :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:39:27.393Z
+[44/105] W3-001 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:40:27.451Z
+[45/105] W3-002 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:41:27.512Z
+[46/105] W3-003 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:42:27.579Z
+[47/105] W3-004 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:43:27.671Z
+[48/105] W3-005 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:44:27.759Z
+[49/105] W3-006 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:45:27.821Z
+[50/105] W3-007 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:46:27.886Z
+[51/105] W3-008 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:47:27.931Z
+[52/105] W3-009 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:48:27.976Z
+[53/105] W3-010 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:49:28.015Z
+[54/105] W3-011 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:50:28.072Z
+[55/105] W3-012 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:51:28.122Z
+[56/105] W3-013 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:52:28.181Z
+[57/105] W3-014 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:53:28.238Z
+[58/105] W3-015 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:54:28.892Z
+[59/105] W3-016 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:55:28.948Z
+[60/105] W3-017 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:56:29.025Z
+[61/105] W3-018 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:57:29.092Z
+[62/105] W3-019 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh positive
+    waiting alert window until 2026-09-11T07:58:29.148Z
+[63/105] W3-020 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w3.sh control
+    waiting alert window until 2026-09-11T07:59:29.192Z
+[64/105] W4-WARMUP warmup :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:00:31.315Z
+[65/105] W4-001 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:01:33.456Z
+[66/105] W4-002 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:02:35.550Z
+[67/105] W4-003 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:03:37.685Z
+[68/105] W4-004 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:04:39.782Z
+[69/105] W4-005 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:05:41.872Z
+[70/105] W4-006 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:06:43.975Z
+[71/105] W4-007 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:07:46.080Z
+[72/105] W4-008 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:08:48.170Z
+[73/105] W4-009 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:09:50.296Z
+[74/105] W4-010 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:10:52.387Z
+[75/105] W4-011 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:11:54.489Z
+[76/105] W4-012 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:12:56.581Z
+[77/105] W4-013 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:13:58.732Z
+[78/105] W4-014 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:15:00.831Z
+[79/105] W4-015 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:16:03.001Z
+[80/105] W4-016 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:17:05.099Z
+[81/105] W4-017 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:18:07.199Z
+[82/105] W4-018 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:19:09.324Z
+[83/105] W4-019 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh control
+    waiting alert window until 2026-09-11T08:20:11.403Z
+[84/105] W4-020 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w4.sh positive
+    waiting alert window until 2026-09-11T08:21:13.523Z
+[85/105] W5-WARMUP warmup :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:22:13.554Z
+[86/105] W5-001 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:23:13.577Z
+[87/105] W5-002 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:24:13.603Z
+[88/105] W5-003 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:25:13.631Z
+[89/105] W5-004 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:26:13.652Z
+[90/105] W5-005 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:27:13.684Z
+[91/105] W5-006 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:28:13.724Z
+[92/105] W5-007 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:29:13.746Z
+[93/105] W5-008 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:30:13.769Z
+[94/105] W5-009 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:31:13.823Z
+[95/105] W5-010 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:32:13.886Z
+[96/105] W5-011 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:33:13.927Z
+[97/105] W5-012 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:34:13.949Z
+[98/105] W5-013 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:35:13.994Z
+[99/105] W5-014 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:36:14.038Z
+[100/105] W5-015 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:37:14.062Z
+[101/105] W5-016 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:38:14.089Z
+[102/105] W5-017 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:39:14.154Z
+[103/105] W5-018 control :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh control
+    waiting alert window until 2026-09-11T08:40:14.173Z
+[104/105] W5-019 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:41:14.193Z
+[105/105] W5-020 positive :: bash /home/vagrant/wazuh-benchmark/interactions/families/w5.sh positive
+    waiting alert window until 2026-09-11T08:42:14.221Z
+done: 105 trials -> results/measured/wazuh-20260911T065500Z/trials.jsonl; run manifest -> results/measured/wazuh-20260911T065500Z/run-manifest.json

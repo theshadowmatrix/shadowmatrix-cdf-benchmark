@@ -1,0 +1,279 @@
+{
+  "framework": "ShadowMatrix CDF",
+  "generatedAt": "2026-09-04T00:00:00.000Z",
+  "planMetadata": {
+    "environment": "cloud-aws",
+    "capabilityLevel": "intermediate",
+    "objectives": [
+      "early-warning"
+    ],
+    "frameworkVersion": "0.1.0",
+    "prioritisationMethod": "objective-profile-v1"
+  },
+  "attackMappingsFlat": [
+    "T1003",
+    "T1005",
+    "T1078",
+    "T1083",
+    "T1552"
+  ],
+  "techniques": [
+    {
+      "id": "SDF-DP02",
+      "name": "Canary Token Distribution",
+      "phase": "deploy",
+      "difficulty": "foundational",
+      "detectionValue": "critical",
+      "timeToImplement": "1-3 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 6,
+      "mitreTechniqueIds": [
+        "T1083",
+        "T1005",
+        "T1552"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1083",
+          "techniqueName": "File and Directory Discovery",
+          "tactic": "Discovery",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1005",
+          "techniqueName": "Data from Local System",
+          "tactic": "Collection",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1552",
+          "techniqueName": "Unsecured Credentials",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Select canary token types",
+          "description": "Choose from available token types: DNS tokens, HTTP tokens, document tokens (Word, PDF, Excel), AWS key tokens, email tokens, or custom tokens.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Generate tokens",
+          "description": "Create unique tokens for each placement location. Ensure each token can be independently identified when triggered so you know exactly which asset was accessed.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Place tokens strategically",
+          "description": "Distribute tokens in locations where adversaries forage: shared drives, configuration files, browser bookmark files, environment variables, and cloud storage buckets.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Configure alert routing",
+          "description": "Set up alert delivery for token triggers. Include webhook integrations to push alerts to SOC communication channels in real time.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 5,
+          "title": "Create token inventory",
+          "description": "Maintain a registry of all deployed tokens, their locations, types, and expected alert behavior. This inventory is essential for managing token lifecycle.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "urls": [
+          "s3://shadowmatrix-finance-decoy/Q4-plan.xlsx"
+        ],
+        "filePaths": [
+          "Q4-plan.xlsx"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DP03",
+      "name": "Credential Trap Planting",
+      "phase": "deploy",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "1-3 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 6,
+      "mitreTechniqueIds": [
+        "T1552",
+        "T1078",
+        "T1003"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1552",
+          "techniqueName": "Unsecured Credentials",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1078",
+          "techniqueName": "Valid Accounts",
+          "tactic": "Defense Evasion",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1003",
+          "techniqueName": "OS Credential Dumping",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Identify credential harvesting locations",
+          "description": "Map the locations where adversaries commonly find stored credentials in your environment: config files, environment variables, scripts, documentation, and credential stores.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Create trap credential accounts",
+          "description": "Create accounts in your identity provider that exist solely as traps. These accounts should have enticing names (admin, svc_backup, sa_prod) but no legitimate access.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Plant credentials in harvest locations",
+          "description": "Place trap credentials in the identified locations using formats consistent with how real credentials are stored in your environment.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Configure authentication monitoring",
+          "description": "Set up monitoring on the identity provider to alert immediately when trap credentials are used for authentication, regardless of success or failure.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "userAccounts": [
+          "svc-shadow-backup"
+        ],
+        "urls": [
+          "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/finance/db-password"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DT02",
+      "name": "Canary Alert Processing",
+      "phase": "detect",
+      "difficulty": "foundational",
+      "detectionValue": "critical",
+      "timeToImplement": "1-3 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 6,
+      "mitreTechniqueIds": [
+        "T1083",
+        "T1005"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1083",
+          "techniqueName": "File and Directory Discovery",
+          "tactic": "Discovery",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1005",
+          "techniqueName": "Data from Local System",
+          "tactic": "Collection",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Configure canary callback infrastructure",
+          "description": "Set up and validate the callback mechanism for all deployed canary tokens. Ensure reliable delivery through firewalls and proxy servers.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Build alert enrichment pipeline",
+          "description": "Enrich canary alerts with context from the token inventory: token type, placement location, intended detection purpose, and expected adversary behavior.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Define triage procedures",
+          "description": "Create triage procedures for different canary alert types. A triggered AWS key token may require different response urgency than a triggered document token.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Integrate with incident management",
+          "description": "Connect canary alert processing to incident management workflows so that verified alerts automatically create incidents with appropriate context.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      }
+    }
+  ],
+  "summary": {
+    "totalTechniques": 3,
+    "estimatedCost": "minimal",
+    "estimatedTimeWeeks": "0-1",
+    "attackCoverage": 5,
+    "byPhase": [
+      {
+        "phase": "Plan",
+        "count": 0
+      },
+      {
+        "phase": "Prepare",
+        "count": 0
+      },
+      {
+        "phase": "Deploy",
+        "count": 2
+      },
+      {
+        "phase": "Lure",
+        "count": 0
+      },
+      {
+        "phase": "Detect",
+        "count": 1
+      },
+      {
+        "phase": "Analyze",
+        "count": 0
+      },
+      {
+        "phase": "Respond",
+        "count": 0
+      }
+    ]
+  }
+}

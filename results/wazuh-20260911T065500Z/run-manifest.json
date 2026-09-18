@@ -1,0 +1,1547 @@
+{
+  "runId": "wazuh-20260911T065500Z",
+  "manifestPath": "inputs/trial-manifest.json",
+  "manifestSha256": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce",
+  "planId": "wazuh-study-plan-01",
+  "seed": 20260910,
+  "orderDerivation": "random.Random(f'{seed}-{family}').shuffle(['positive']*n + ['control']*n); n = trialsPerClassPerFamily",
+  "alertWindowSeconds": 60,
+  "windowSemantics": "windowEndUtc = endedAtUtc + alertWindowSeconds; the runner sleeps until windowEndUtc before the next trial, so windows never overlap",
+  "trialsPerClassPerFamily": 10,
+  "warmup": true,
+  "commandTimeoutSeconds": 30,
+  "timeoutExitStatus": 124,
+  "shell": "bash",
+  "families": {
+    "W1": {
+      "orderSeedString": "20260910-W1",
+      "order": [
+        "control",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "positive",
+        "control",
+        "positive",
+        "positive",
+        "control",
+        "control",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "positive",
+        "control",
+        "positive",
+        "positive"
+      ],
+      "positiveCommand": "families/w1.sh positive",
+      "controlCommand": "families/w1.sh control",
+      "bindingId": "bind-w1-s3-001"
+    },
+    "W2": {
+      "orderSeedString": "20260910-W2",
+      "order": [
+        "positive",
+        "positive",
+        "positive",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "positive",
+        "control",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "control",
+        "control",
+        "positive",
+        "control"
+      ],
+      "positiveCommand": "families/w2.sh positive",
+      "controlCommand": "families/w2.sh control",
+      "bindingId": "bind-w2-pg-001"
+    },
+    "W3": {
+      "orderSeedString": "20260910-W3",
+      "order": [
+        "positive",
+        "control",
+        "positive",
+        "positive",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "positive",
+        "control"
+      ],
+      "positiveCommand": "families/w3.sh positive",
+      "controlCommand": "families/w3.sh control",
+      "bindingId": "bind-w3-dns-001"
+    },
+    "W4": {
+      "orderSeedString": "20260910-W4",
+      "order": [
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "positive",
+        "positive",
+        "positive",
+        "positive",
+        "control",
+        "control",
+        "control",
+        "control",
+        "positive"
+      ],
+      "positiveCommand": "families/w4.sh positive",
+      "controlCommand": "families/w4.sh control",
+      "bindingId": "bind-w4-fim-001"
+    },
+    "W5": {
+      "orderSeedString": "20260910-W5",
+      "order": [
+        "control",
+        "control",
+        "control",
+        "positive",
+        "positive",
+        "positive",
+        "positive",
+        "control",
+        "positive",
+        "control",
+        "control",
+        "positive",
+        "positive",
+        "control",
+        "control",
+        "control",
+        "positive",
+        "control",
+        "positive",
+        "positive"
+      ],
+      "positiveCommand": "families/w5.sh positive",
+      "controlCommand": "families/w5.sh control",
+      "bindingId": "bind-w5-audit-001"
+    }
+  },
+  "argv": [
+    "interactions/run_trials.py",
+    "--manifest",
+    "inputs/trial-manifest.json",
+    "--run-id",
+    "wazuh-20260911T065500Z",
+    "--out",
+    "results/measured/wazuh-20260911T065500Z/trials.jsonl"
+  ],
+  "hostUname": {
+    "system": "Linux",
+    "node": "shadowmatrix-linux-sensor",
+    "release": "6.8.0-86-generic",
+    "version": "#87-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 22 18:03:36 UTC 2025",
+    "machine": "x86_64"
+  },
+  "pythonVersion": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "effectiveUid": 0,
+  "startedAtUtc": "2026-09-11T06:56:21.527Z",
+  "endedAtUtc": "2026-09-11T08:42:14.226Z",
+  "trialsPath": "results/measured/wazuh-20260911T065500Z/trials.jsonl",
+  "trialCount": 105,
+  "trials": [
+    {
+      "trialId": "W1-WARMUP",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-001",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-002",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-003",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-004",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-005",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-006",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-007",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-008",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-009",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-010",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-011",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-012",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-013",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-014",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-015",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-016",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-017",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-018",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"control\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-public-assets/readme.txt\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-public-assets/readme.txt\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-019",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W1-020",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w1.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W1\",\"class\":\"positive\",\"action\":\"GetObject\",\"target\":\"s3://shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"ok\":true,\"httpCode\":\"200\",\"requestPath\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-WARMUP",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-001",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-002",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-003",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-004",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-005",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-006",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-007",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-008",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-009",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-010",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-011",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-012",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-013",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-014",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-015",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-016",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-017",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-018",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-019",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"positive\",\"action\":\"connect,select\",\"target\":\"decoy_finance_ledger\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W2-020",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w2.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W2\",\"class\":\"control\",\"action\":\"connect,select\",\"target\":\"control_app_config\",\"ok\":true,\"rowCount\":3,\"table\":\"synthetic_records\",\"user\":\"lab_reader\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-WARMUP",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-001",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-002",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-003",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-004",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-005",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-006",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-007",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-008",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-009",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-010",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-011",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-012",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-013",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-014",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-015",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-016",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-017",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-018",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-019",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"positive\",\"action\":\"query\",\"target\":\"vault-backup.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W3-020",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w3.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W3\",\"class\":\"control\",\"action\":\"query\",\"target\":\"intranet-wiki.shadow.test\",\"ok\":true,\"answer\":\"192.168.56.24\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-WARMUP",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-001",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-002",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-003",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-004",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-005",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-006",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-007",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-008",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-009",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-010",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-011",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-012",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-013",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-014",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-015",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-016",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-017",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-018",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-019",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"control\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W4-020",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w4.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W4\",\"class\":\"positive\",\"action\":\"modified\",\"target\":\"/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx\",\"ok\":true,\"modifications\":2,\"restoredSha256\":\"7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61\"}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-WARMUP",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-001",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-002",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-003",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-004",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-005",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-006",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-007",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-008",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-009",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-010",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-011",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-012",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-013",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-014",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-015",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-016",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-017",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-018",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "control"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"control\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt\",\"ok\":true,\"bytesRead\":130}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-019",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    },
+    {
+      "trialId": "W5-020",
+      "resolvedArgv": [
+        "bash",
+        "/home/vagrant/wazuh-benchmark/interactions/families/w5.sh",
+        "positive"
+      ],
+      "exitStatus": 0,
+      "timedOut": false,
+      "spawnError": null,
+      "stdout": "{\"family\":\"W5\",\"class\":\"positive\",\"action\":\"read\",\"target\":\"/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key\",\"ok\":true,\"bytesRead\":209}\n",
+      "stderrTail": ""
+    }
+  ],
+  "trialsSha256": "12b53b281a13b409d6c0c9afa1b478ec2044203524fa2d5c36df41de16c946d1"
+}

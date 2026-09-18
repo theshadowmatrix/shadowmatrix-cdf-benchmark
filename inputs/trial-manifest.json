@@ -1,0 +1,44 @@
+{
+  "manifestVersion": "1.0.0",
+  "planId": "wazuh-study-plan-01",
+  "seed": 20260910,
+  "alertWindowSeconds": 60,
+  "trialsPerClassPerFamily": 10,
+  "families": [
+    {
+      "family": "W1",
+      "bindingId": "bind-w1-s3-001",
+      "sensor": "localstack_proxy_json",
+      "deception": { "value": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf", "command": "families/w1.sh positive" },
+      "control": { "value": "s3://shadowmatrix-public-assets/readme.txt", "command": "families/w1.sh control" }
+    },
+    {
+      "family": "W2",
+      "bindingId": "bind-w2-pg-001",
+      "sensor": "postgresql_jsonlog",
+      "deception": { "value": "decoy_finance_ledger", "command": "families/w2.sh positive" },
+      "control": { "value": "control_app_config", "command": "families/w2.sh control" }
+    },
+    {
+      "family": "W3",
+      "bindingId": "bind-w3-dns-001",
+      "sensor": "bind9_querylog",
+      "deception": { "value": "vault-backup.shadow.test", "command": "families/w3.sh positive" },
+      "control": { "value": "intranet-wiki.shadow.test", "command": "families/w3.sh control" }
+    },
+    {
+      "family": "W4",
+      "bindingId": "bind-w4-fim-001",
+      "sensor": "wazuh_fim",
+      "deception": { "value": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx", "command": "families/w4.sh positive" },
+      "control": { "value": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt", "command": "families/w4.sh control" }
+    },
+    {
+      "family": "W5",
+      "bindingId": "bind-w5-audit-001",
+      "sensor": "linux_auditd",
+      "deception": { "value": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key", "command": "families/w5.sh positive" },
+      "control": { "value": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt", "command": "families/w5.sh control" }
+    }
+  ]
+}

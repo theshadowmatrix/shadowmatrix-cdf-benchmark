@@ -1,0 +1,10 @@
+f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f  /var/ossec/etc/rules/shadowmatrix_rules.xml
+96b001172d34bb6f773aebdf928030de19a222354e8a08bf1b6c33ff5c6841c3  /var/ossec/etc/rules/shadowmatrix_control_receipts.xml
+562afd4404e2c916fa6b8e9643e57624596ccb3e8f8302c36249833cb7d5df5f  /var/ossec/etc/decoders/shadowmatrix_decoders.xml
+597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10  /var/ossec/etc/lists/shadowmatrix-cloud-resources
+e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8  /var/ossec/etc/lists/shadowmatrix-databases
+c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a  /var/ossec/etc/lists/shadowmatrix-filepaths
+ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583  /var/ossec/etc/lists/shadowmatrix-hostnames
+5521a5e29c3caa838d46d427ae58a458a8b24c75fbfa02f4857fc977d14fe4e5  /var/ossec/etc/lists/shadowmatrix-control-receipts
+6013b1edad2dfb67a981cfccdd7244f9b1812e2f66c5427ea7dc0f5304d8c4b9  /var/ossec/etc/ossec.conf
+12:    <logall_json>yes</logall_json>

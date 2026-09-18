@@ -1,0 +1,99 @@
+{
+  "manager": {
+    "alertsJsonExists": "yes",
+    "dateUtc": "2026-09-13T13:23:17Z",
+    "dfH": [
+      "Filesystem                         Size  Used Avail Use% Mounted on",
+      "/dev/mapper/ubuntu--vg-ubuntu--lv   61G   35G   24G  61% /"
+    ],
+    "freeM": [
+      "               total        used        free      shared  buff/cache   available",
+      "Mem:            9942        2970         487           1        6792        6972",
+      "Swap:           2971           0        2971"
+    ],
+    "hostname": "wazuh414-dev",
+    "kernel": "6.8.0-86-generic",
+    "os": "Ubuntu 24.04.3 LTS",
+    "rulesetBlock": [
+      "  <ruleset>",
+      "    <!-- Default ruleset -->",
+      "    <decoder_dir>ruleset/decoders</decoder_dir>",
+      "    <rule_dir>ruleset/rules</rule_dir>",
+      "    <rule_exclude>0215-policy_rules.xml</rule_exclude>",
+      "    <list>etc/lists/audit-keys</list>",
+      "    <list>etc/lists/amazon/aws-eventnames</list>",
+      "    <list>etc/lists/security-eventchannel</list>",
+      "    <list>etc/lists/malicious-ioc/malware-hashes</list>",
+      "    <list>etc/lists/malicious-ioc/malicious-ip</list>",
+      "    <list>etc/lists/malicious-ioc/malicious-domains</list>",
+      "    <!-- User-defined ruleset -->",
+      "    <decoder_dir>etc/decoders</decoder_dir>",
+      "    <rule_dir>etc/rules</rule_dir>",
+      "    <!-- SHADOWMATRIX-LISTS-BEGIN (managed by deploy-ruleset.sh; do not edit inside) -->",
+      "    <list>etc/lists/shadowmatrix-cloud-resources</list>",
+      "    <list>etc/lists/shadowmatrix-control-receipts</list>",
+      "    <list>etc/lists/shadowmatrix-databases</list>",
+      "    <list>etc/lists/shadowmatrix-filepaths</list>",
+      "    <list>etc/lists/shadowmatrix-hostnames</list>",
+      "    <!-- SHADOWMATRIX-LISTS-END -->",
+      "  </ruleset>"
+    ],
+    "sensorAgentStatus": "ID: 002, Name: shadowmatrix-linux-sensor, IP: any, Active",
+    "services": "active active active",
+    "sha256EtcDecoders": [
+      "21f5e1ff2ea096f2b1b6acdc1fc25bcac46734614b253f6ad1352d9c2a1c5c13  ./local_decoder.xml",
+      "562afd4404e2c916fa6b8e9643e57624596ccb3e8f8302c36249833cb7d5df5f  ./shadowmatrix_decoders.xml"
+    ],
+    "sha256EtcLists": [
+      "ed80c55808e86c0fc7d30f049180c9f45a24f2c806a18eac0206fa375292ad2c  ./amazon/aws-eventnames",
+      "4d42b87599fae9a51a4aad1d18ccd8657aefcb1fe7948c049b735d3743a7878b  ./amazon/aws-eventnames.cdb",
+      "8b0c715d8f7e0956c38357e83f47f3efa1f4f047f6e5cb095ec2d63cb52edb64  ./amazon/aws-sources",
+      "8cdb3af860c747704501bc3f64849bd72756d19272dfae31a7ac55d1561191e8  ./audit-keys",
+      "cfabfc86896abd5158c384e2a27e12e2f9051c5cebe2d70a2d1e3ef42564fbf4  ./audit-keys.cdb",
+      "67b96a6bac8420d3344721231464ca881ecea232baed969822ce533758c9b4b2  ./malicious-ioc/malicious-domains",
+      "2c74bc53d9d59fe7b9d4a52084e6d47ece90e7eddbdf228f23caa21473b7d4fd  ./malicious-ioc/malicious-domains.cdb",
+      "b116337555463ab395a3b96a2f2a36f79adedbf4b1028cb5109c708f1af7b644  ./malicious-ioc/malicious-ip",
+      "0b43d07247eb0ddc51515835fe6550a9907e6d38d39e0b0183eb9b60d9059980  ./malicious-ioc/malicious-ip.cdb",
+      "4accc6fcbf93570caf2c997a1a8d3712968acca106089773dea4b9c16b2f2538  ./malicious-ioc/malware-hashes",
+      "ba46286f4ece40bb9f06477c3b3e6e49170ecaf8ecac07892212b41ce487703a  ./malicious-ioc/malware-hashes.cdb",
+      "1adf938176f56c62e490106e866cbdcdad046c98c4f8f99b90abdddb4d9bb656  ./security-eventchannel",
+      "8d990d43bd82c4174e6e3f9b4bfd1733dcff238299daf1745c51f5fb58801c30  ./security-eventchannel.cdb",
+      "597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10  ./shadowmatrix-cloud-resources",
+      "d3213a0a10c1924d7341b8382780ffb81fb2566d1185ace5622900213b68b803  ./shadowmatrix-cloud-resources.cdb",
+      "5521a5e29c3caa838d46d427ae58a458a8b24c75fbfa02f4857fc977d14fe4e5  ./shadowmatrix-control-receipts",
+      "af6cd70d5d5aca9a8b55f84251bd8d98418d788263cd7c77d4bef979e6f20c8f  ./shadowmatrix-control-receipts.cdb",
+      "e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8  ./shadowmatrix-databases",
+      "a8575bdb04c9f6eb15157c44c46f856c6c0b374f85f635badc5a61393d1c15dd  ./shadowmatrix-databases.cdb",
+      "c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a  ./shadowmatrix-filepaths",
+      "722e7f28d57ea01c2cec396e4dbeabe0e575c5cddf19fbfb23f287e8c804f12a  ./shadowmatrix-filepaths.cdb",
+      "ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583  ./shadowmatrix-hostnames",
+      "8bd2e41fbf1a491621a5134abf4fee46a06a39d18c62263a18713160dcbfdaa6  ./shadowmatrix-hostnames.cdb"
+    ],
+    "sha256EtcRules": [
+      "991dc926bd2e3aec88bd79be1c8b458777f64f489b3e6524e682ac33620425f4  ./local_rules.xml",
+      "96b001172d34bb6f773aebdf928030de19a222354e8a08bf1b6c33ff5c6841c3  ./shadowmatrix_control_receipts.xml",
+      "f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f  ./shadowmatrix_rules.xml"
+    ],
+    "sha256OssecConf": "6013b1edad2dfb67a981cfccdd7244f9b1812e2f66c5427ea7dc0f5304d8c4b9",
+    "sha256StockRulesetCount": "361",
+    "sha256StockRulesetDigest": "949b999f9fec3bb56dfd7eb2c85472430f5ef4cb92381405d8d863791fe1145a",
+    "timedatectl": [
+      "               Local time: Sun 2026-09-13 13:23:18 UTC",
+      "           Universal time: Sun 2026-09-13 13:23:18 UTC",
+      "                 RTC time: Sun 2026-09-13 13:23:24",
+      "                Time zone: Etc/UTC (UTC, +0000)",
+      "System clock synchronized: yes",
+      "              NTP service: active",
+      "          RTC in local TZ: no"
+    ],
+    "wazuhControlInfo": [
+      "WAZUH_VERSION=\"v4.14.7\"",
+      "WAZUH_REVISION=\"rc1\"",
+      "WAZUH_TYPE=\"server\""
+    ],
+    "wazuhDashboardPkg": "4.14.7-1",
+    "wazuhIndexerPkg": "4.14.7-1",
+    "wazuhManagerPkg": "4.14.7-1"
+  },
+  "recordedAtUtc": "2026-09-13T13:23:19Z"
+}

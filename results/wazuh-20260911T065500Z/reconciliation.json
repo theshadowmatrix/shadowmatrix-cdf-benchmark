@@ -1,0 +1,170 @@
+{
+  "tool": "reconcile_indexer.py",
+  "runId": "wazuh-20260911T065500Z",
+  "reconciledAtUtc": "2026-09-11T08:48:02.342Z",
+  "managerAlertCount": 294,
+  "sensorManagerAlertCount": 274,
+  "nonSensorManagerAlerts": 20,
+  "indexerDocumentCount": 274,
+  "managerAlertIds": 274,
+  "indexerAlertIds": 274,
+  "matchedIds": 274,
+  "countsPerRuleId": {
+    "11": {
+      "manager": 1,
+      "indexer": 1
+    },
+    "110100": {
+      "manager": 11,
+      "indexer": 11
+    },
+    "110110": {
+      "manager": 44,
+      "indexer": 44
+    },
+    "110120": {
+      "manager": 11,
+      "indexer": 11
+    },
+    "110130": {
+      "manager": 22,
+      "indexer": 22
+    },
+    "110140": {
+      "manager": 11,
+      "indexer": 11
+    },
+    "110200": {
+      "manager": 10,
+      "indexer": 10
+    },
+    "110210": {
+      "manager": 40,
+      "indexer": 40
+    },
+    "110220": {
+      "manager": 10,
+      "indexer": 10
+    },
+    "110230": {
+      "manager": 20,
+      "indexer": 20
+    },
+    "110240": {
+      "manager": 10,
+      "indexer": 10
+    },
+    "5402": {
+      "manager": 17,
+      "indexer": 17
+    },
+    "5501": {
+      "manager": 27,
+      "indexer": 27
+    },
+    "5502": {
+      "manager": 27,
+      "indexer": 27
+    },
+    "5715": {
+      "manager": 9,
+      "indexer": 9
+    },
+    "80730": {
+      "manager": 4,
+      "indexer": 4
+    }
+  },
+  "perFamilyPositiveLinkage": {
+    "W1": {
+      "positives": 10,
+      "managerLinked": 10,
+      "indexedLinked": 10
+    },
+    "W2": {
+      "positives": 10,
+      "managerLinked": 10,
+      "indexedLinked": 10
+    },
+    "W3": {
+      "positives": 10,
+      "managerLinked": 10,
+      "indexedLinked": 10
+    },
+    "W4": {
+      "positives": 10,
+      "managerLinked": 10,
+      "indexedLinked": 10
+    },
+    "W5": {
+      "positives": 10,
+      "managerLinked": 10,
+      "indexedLinked": 10
+    }
+  },
+  "indexedFirstAlertLatencyMsPerFamily": {
+    "W1": {
+      "n": 10,
+      "minMs": 96,
+      "medianMs": 910.5,
+      "maxMs": 1861
+    },
+    "W2": {
+      "n": 10,
+      "minMs": 877,
+      "medianMs": 1291.5,
+      "maxMs": 2671
+    },
+    "W3": {
+      "n": 10,
+      "minMs": 86,
+      "medianMs": 613.0,
+      "maxMs": 1986
+    },
+    "W4": {
+      "n": 10,
+      "minMs": 43,
+      "medianMs": 53.5,
+      "maxMs": 136
+    },
+    "W5": {
+      "n": 10,
+      "minMs": 57,
+      "medianMs": 929.0,
+      "maxMs": 1878
+    }
+  },
+  "missingManagerAlertsInIndexer": [],
+  "unexpectedIndexerDocuments": [],
+  "duplicateIndexerDocuments": [],
+  "positiveLinkageProblems": [],
+  "indexedControlDeceptionAlerts": [],
+  "indexerCriterion": {
+    "definition": "every first linked positive alert has an indexed document with the correct rule id, agent 002, family and asset field; no indexed deception alert corresponds to a control asset; no missing/duplicate/unexpected documents",
+    "familiesWithoutFullIndexedPositiveLinkage": [],
+    "positiveLinkageProblems": 0,
+    "controlDeceptionViolations": 0,
+    "missingManagerAlerts": 0,
+    "duplicateIndexerDocuments": 0,
+    "unexpectedIndexerDocuments": 0,
+    "met": true
+  },
+  "inputs": {
+    "trials": {
+      "path": "results\\measured\\wazuh-20260911T065500Z\\trials.jsonl",
+      "sha256": "e710863b4948ec066611b77e70d7a63a4f5d7f6a6656b8094bb679c4636eb978"
+    },
+    "managerAlerts": {
+      "path": "results\\measured\\wazuh-20260911T065500Z\\raw-alerts.jsonl",
+      "sha256": "099d0c7930717c0abd9e942a18d12927cf25439a22369735746e73290a914ac4"
+    },
+    "indexerAlerts": {
+      "path": "results\\measured\\wazuh-20260911T065500Z\\indexer-alerts.jsonl",
+      "sha256": "3c5551f32307504c32c2e82761cf523e7cdfa0549d2cad6fe6bf67a625425ffc"
+    },
+    "manifest": {
+      "path": "inputs\\trial-manifest.json",
+      "sha256": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce"
+    }
+  }
+}

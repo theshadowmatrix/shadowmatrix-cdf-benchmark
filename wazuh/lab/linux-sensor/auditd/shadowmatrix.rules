@@ -1,0 +1,10 @@
+## ShadowMatrix family W5 audit watches (CONTRACT.md section 3).
+## Installed by provision.sh as /etc/audit/rules.d/shadowmatrix.rules and
+## loaded with augenrules --load.
+##
+## Both the deception file AND the control file are watched with the same key
+## on purpose: the control interaction must produce an equivalent auditd event
+## so that the only difference between positive and control trials is CDB
+## membership of the file path (audit.file.name), not the presence of telemetry.
+-w /opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key -p r -k shadowmatrix_read
+-w /opt/shadowmatrix-wazuh-lab/audit/control-readme.txt -p r -k shadowmatrix_read

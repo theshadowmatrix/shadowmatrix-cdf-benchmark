@@ -1,0 +1,96 @@
+{
+  "tool": "export_indexer_alerts.py",
+  "runId": "wazuh-20260911T065500Z",
+  "exportedAtUtc": "2026-09-11T08:45:27.705Z",
+  "indexerBase": "https://127.0.0.1:9200",
+  "queryTranscript": {
+    "url": "https://127.0.0.1:9200/wazuh-alerts-*/_search?ignore_unavailable=true",
+    "method": "POST",
+    "body": {
+      "size": 10000,
+      "sort": [
+        {
+          "@timestamp": "asc"
+        }
+      ],
+      "query": {
+        "bool": {
+          "filter": [
+            {
+              "term": {
+                "agent.name": "shadowmatrix-linux-sensor"
+              }
+            },
+            {
+              "range": {
+                "@timestamp": {
+                  "gte": "2026-09-11T06:56:16.528Z",
+                  "lte": "2026-09-11T08:42:19.221Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "aggs": {
+        "by_rule": {
+          "terms": {
+            "field": "rule.id",
+            "size": 100
+          }
+        }
+      }
+    },
+    "lowerBoundUtc": "2026-09-11T06:56:16.528Z",
+    "upperBoundUtc": "2026-09-11T08:42:19.221Z"
+  },
+  "totalHits": 274,
+  "documentsWritten": 274,
+  "countsPerRuleId": {
+    "11": 1,
+    "5402": 17,
+    "5501": 27,
+    "5502": 27,
+    "5715": 9,
+    "80730": 4,
+    "110100": 11,
+    "110110": 44,
+    "110120": 11,
+    "110130": 22,
+    "110140": 11,
+    "110200": 10,
+    "110210": 40,
+    "110220": 10,
+    "110230": 20,
+    "110240": 10
+  },
+  "aggregationCountsPerRuleId": {
+    "110110": 44,
+    "110210": 40,
+    "5501": 27,
+    "5502": 27,
+    "110130": 22,
+    "110230": 20,
+    "5402": 17,
+    "110100": 11,
+    "110120": 11,
+    "110140": 11,
+    "110200": 10,
+    "110220": 10,
+    "110240": 10,
+    "5715": 9,
+    "80730": 4,
+    "11": 1
+  },
+  "agentNames": {
+    "shadowmatrix-linux-sensor": 274
+  },
+  "agentIds": {
+    "002": 274
+  },
+  "excludedCyberwarrior": 0,
+  "outputPath": "/tmp/shadowmatrix-export/wazuh-20260911T065500Z/indexer-alerts.jsonl",
+  "outputSha256": "534335522372d634ebe281a808783c708aa74ed58c10bc8e47d6ecdeaa4e19ab",
+  "trialsPath": "/tmp/shadowmatrix-export/wazuh-20260911T065500Z/trials.jsonl",
+  "trialsSha256": "e710863b4948ec066611b77e70d7a63a4f5d7f6a6656b8094bb679c4636eb978"
+}

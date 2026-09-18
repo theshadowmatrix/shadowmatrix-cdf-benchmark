@@ -1,0 +1,8 @@
+{
+  "_comment": "EXAMPLE ONLY - documents the sample shape consumed by config/manager/deploy-ruleset.sh. Real samples are produced during calibration from archived events and live in results/calibration/<UTC>/logtest-samples/. The rule id and log text below are placeholders and must not be deployed.",
+  "sampleId": "example-w1-positive",
+  "location": "/opt/shadowmatrix-wazuh-lab/logs/proxy/access.json",
+  "log": "{\"shadowmatrix_sensor\":\"localstack_proxy_json\",\"time_iso8601\":\"2026-09-10T19:44:12+00:00\",\"remote_addr\":\"127.0.0.1\",\"request_method\":\"GET\",\"request_path\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"request_uri\":\"/shadowmatrix-finance-decoy/acquisition-plan.pdf\",\"host\":\"127.0.0.1\",\"status\":\"200\",\"body_bytes_sent\":\"212\",\"upstream_status\":\"200\"}",
+  "expectedRuleId": 110101,
+  "forbiddenRuleIdRange": null
+}

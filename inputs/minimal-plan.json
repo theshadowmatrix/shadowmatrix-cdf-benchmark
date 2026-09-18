@@ -1,0 +1,157 @@
+{
+  "framework": "ShadowMatrix CDF",
+  "generatedAt": "2026-09-10T00:00:00.000Z",
+  "planMetadata": {
+    "planId": "wazuh-study-plan-01",
+    "schemaVersion": "1.1.0",
+    "frameworkVersion": "0.1.0",
+    "environment": "hybrid",
+    "capabilityLevel": "intermediate",
+    "objectives": [
+      "early-warning"
+    ],
+    "prioritisationMethod": "objective-profile-v1"
+  },
+  "techniques": [
+    {
+      "id": "SDF-DP06",
+      "name": "Trap Document Seeding",
+      "phase": "deploy",
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [
+          "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf"
+        ],
+        "filePaths": [
+          "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key"
+        ],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      },
+      "monitoringBindings": [
+        {
+          "bindingId": "bind-w1-s3-001",
+          "assetType": "cloud_resource",
+          "value": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+          "assetClass": "deception",
+          "endpoint": "shadowmatrix-linux-sensor",
+          "sensor": "localstack_proxy_json",
+          "actions": [
+            "GetObject"
+          ],
+          "alertLevel": 12
+        },
+        {
+          "bindingId": "bind-w5-audit-001",
+          "assetType": "file_path",
+          "value": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+          "assetClass": "deception",
+          "endpoint": "shadowmatrix-linux-sensor",
+          "sensor": "linux_auditd",
+          "actions": [
+            "read"
+          ],
+          "alertLevel": 12
+        }
+      ]
+    },
+    {
+      "id": "SDF-DP04",
+      "name": "Decoy Service Activation",
+      "phase": "deploy",
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": [],
+        "databaseNames": [
+          "decoy_finance_ledger"
+        ]
+      },
+      "monitoringBindings": [
+        {
+          "bindingId": "bind-w2-pg-001",
+          "assetType": "database_name",
+          "value": "decoy_finance_ledger",
+          "assetClass": "deception",
+          "endpoint": "shadowmatrix-linux-sensor",
+          "sensor": "postgresql_jsonlog",
+          "actions": [
+            "connect",
+            "select"
+          ],
+          "alertLevel": 12
+        }
+      ]
+    },
+    {
+      "id": "SDF-LR01",
+      "name": "DNS Record Misdirection",
+      "phase": "lure",
+      "assets": {
+        "hostnames": [
+          "vault-backup.shadow.test"
+        ],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      },
+      "monitoringBindings": [
+        {
+          "bindingId": "bind-w3-dns-001",
+          "assetType": "hostname",
+          "value": "vault-backup.shadow.test",
+          "assetClass": "deception",
+          "endpoint": "shadowmatrix-linux-sensor",
+          "sensor": "bind9_querylog",
+          "actions": [
+            "query"
+          ],
+          "alertLevel": 12
+        }
+      ]
+    },
+    {
+      "id": "SDF-DP02",
+      "name": "Canary Token Distribution",
+      "phase": "deploy",
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [
+          "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx"
+        ],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      },
+      "monitoringBindings": [
+        {
+          "bindingId": "bind-w4-fim-001",
+          "assetType": "file_path",
+          "value": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+          "assetClass": "deception",
+          "endpoint": "shadowmatrix-linux-sensor",
+          "sensor": "wazuh_fim",
+          "actions": [
+            "modified"
+          ],
+          "alertLevel": 12
+        }
+      ]
+    }
+  ]
+}

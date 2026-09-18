@@ -1,0 +1,58 @@
+[
+  {
+    "eventId": "azure-positive-blob",
+    "scenario": "azure-local",
+    "source": "azurite-blob",
+    "action": "Get Blob",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "az://shadowmatrixfinance/Q4-plan.xlsx"
+      }
+    ]
+  },
+  {
+    "eventId": "azure-positive-account",
+    "scenario": "azure-local",
+    "source": "azure-identity-fixture",
+    "action": "SignIn",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "account",
+        "value": "svc-shadow-azure-backup"
+      }
+    ]
+  },
+  {
+    "eventId": "azure-negative-blob",
+    "scenario": "azure-local",
+    "source": "azurite-control",
+    "action": "Get Blob",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "url",
+        "value": "az://publicassets/readme.txt"
+      }
+    ]
+  },
+  {
+    "eventId": "azure-negative-account",
+    "scenario": "azure-local",
+    "source": "azure-identity-fixture",
+    "action": "SignIn",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "account",
+        "value": "ordinary-developer"
+      }
+    ]
+  }
+]

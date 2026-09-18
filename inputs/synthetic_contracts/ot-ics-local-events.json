@@ -1,0 +1,58 @@
+[
+  {
+    "eventId": "ot-positive-modbus",
+    "scenario": "ot-ics-local",
+    "source": "modbus-emulator",
+    "action": "ReadHoldingRegisters",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "url",
+        "value": "modbus://127.0.0.1:1502/unit/7"
+      }
+    ]
+  },
+  {
+    "eventId": "ot-positive-config",
+    "scenario": "ot-ics-local",
+    "source": "engineering-tripwire",
+    "action": "FileRead",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": true,
+    "entities": [
+      {
+        "type": "file",
+        "value": "/engineering/line7-backup.cfg"
+      }
+    ]
+  },
+  {
+    "eventId": "ot-negative-modbus",
+    "scenario": "ot-ics-local",
+    "source": "modbus-control",
+    "action": "ScheduledPoll",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "url",
+        "value": "modbus://10.0.0.10:502/unit/1"
+      }
+    ]
+  },
+  {
+    "eventId": "ot-negative-config",
+    "scenario": "ot-ics-local",
+    "source": "engineering-control",
+    "action": "FileRead",
+    "timestamp": "2026-09-04T00:00:00.000Z",
+    "expectedMatch": false,
+    "entities": [
+      {
+        "type": "file",
+        "value": "/engineering/approved.cfg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# ShadowMatrix planner-to-Wazuh benchmark: Linux SENSOR VM.
+# Identifiers are fixed by ../../CONTRACT.md section 2. Do not edit values here
+# without updating the contract.
+#
+# This VM hosts every tested service (LocalStack + logging proxy, PostgreSQL,
+# BIND9, FIM and Auditd targets) and the Wazuh agent "shadowmatrix-linux-sensor".
+# Nothing here touches the Wazuh manager VM or the Windows host agent.
+#
+# Usage (from this directory, on the Windows host):
+#   vagrant validate          # static check, creates nothing
+#   vagrant up                # create + provision
+#   vagrant provision         # re-run provisioning (idempotent)
+#   vagrant destroy -f        # dispose
+#
+# Environment overrides (host side, optional):
+#   SM_SKIP_IP_CONFLICT_CHECK=1   skip the pre-create ping check for 192.168.56.24
+#   SM_REQUIRE_AGENT_CONNECTED=0  let provisioning succeed when the manager is offline
+
+SENSOR_IP        = "192.168.56.24"
+MANAGER_IP       = "192.168.56.21"
+SENSOR_HOSTNAME  = "shadowmatrix-linux-sensor"
+HOSTONLY_ADAPTER = "VirtualBox Host-Only Ethernet Adapter #3"
+BOX_NAME         = "bento/ubuntu-24.04"
+BOX_VERSION      = "202510.26.0"
+GUEST_STAGE_DIR  = "/home/vagrant/shadowmatrix-lab"
+
+# Paths on the host, relative to this Vagrantfile.
+LAB_DIR          = File.expand_path(File.dirname(__FILE__))
+INTERACTIONS_DIR = File.expand_path("../../interactions", LAB_DIR)
+
+Vagrant.configure("2") do |config|
+  config.vm.box = BOX_NAME
+  config.vm.box_version = BOX_VERSION
+  # The box is already present locally; never trigger a download or update check.
+  config.vm.box_check_update = false
+  config.vm.box_download_insecure = false
+
+  config.vm.hostname = SENSOR_HOSTNAME
+
+  config.vm.network "private_network",
+    ip: SENSOR_IP,
+    name: HOSTONLY_ADAPTER
+
+  # No two-way synced folders: the VM is a disposable sensor and must not be able
+  # to write into the host workspace. Sources are copied one-way by the file
+  # provisioners below.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.ssh.forward_agent = false
+  config.vm.boot_timeout = 600
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = SENSOR_HOSTNAME
+    vb.cpus   = 2
+    vb.memory = 2048
+    vb.gui    = false
+    vb.linked_clone = false
+    vb.customize ["modifyvm", :id, "--audio-enabled", "off"]
+    vb.customize ["modifyvm", :id, "--nested-hw-virt", "off"]
+  end
+
+  # Address-conflict check required by the design (section 8): only when the VM
+  # does not exist yet, refuse to create it if something already answers on the
+  # sensor IP.
+  config.trigger.before :up do |trigger|
+    trigger.name = "shadowmatrix sensor IP conflict check"
+    trigger.ruby do |env, machine|
+      next if ENV["SM_SKIP_IP_CONFLICT_CHECK"] == "1"
+      next unless machine.state.id == :not_created
+      windows = (RbConfig::CONFIG["host_os"] =~ /mswin|mingw|cygwin/) ? true : false
+      cmd = windows ? "ping -n 1 -w 700 #{SENSOR_IP} >NUL 2>&1" : "ping -c 1 -W 1 #{SENSOR_IP} >/dev/null 2>&1"
+      if system(cmd)
+        raise "ShadowMatrix: #{SENSOR_IP} already answers on the network; refusing to create the sensor VM (set SM_SKIP_IP_CONFLICT_CHECK=1 to override)."
+      end
+      machine.ui.info("ShadowMatrix: #{SENSOR_IP} is free; proceeding.")
+    end
+  end
+
+  # One-way copies (host -> guest). Trailing slash on the source copies the
+  # directory CONTENTS into the destination so re-provisioning does not nest.
+  config.vm.provision "stage-dir", type: "shell", inline: <<-SHELL
+    set -eu
+    mkdir -p #{GUEST_STAGE_DIR}/linux-sensor #{GUEST_STAGE_DIR}/interactions
+    chown -R vagrant:vagrant #{GUEST_STAGE_DIR}
+  SHELL
+
+  config.vm.provision "copy-lab", type: "file",
+    source: LAB_DIR + "/",
+    destination: GUEST_STAGE_DIR + "/linux-sensor"
+
+  if File.directory?(INTERACTIONS_DIR)
+    config.vm.provision "copy-interactions", type: "file",
+      source: INTERACTIONS_DIR + "/",
+      destination: GUEST_STAGE_DIR + "/interactions"
+  else
+    config.vm.provision "copy-interactions-missing", type: "shell", inline: <<-SHELL
+      echo "WARNING: host directory ../../interactions not present at provisioning time; interactions were not copied." >&2
+    SHELL
+  end
+
+  # The agent configuration fragment lives in config/agents (contract section 1);
+  # copy it next to the lab sources so provision.sh can apply it.
+  agent_conf = File.expand_path("../../config/agents/linux-agent.conf", LAB_DIR)
+  if File.file?(agent_conf)
+    config.vm.provision "copy-agent-conf", type: "file",
+      source: agent_conf,
+      destination: GUEST_STAGE_DIR + "/linux-sensor/linux-agent.conf"
+  end
+
+  config.vm.provision "provision", type: "shell",
+    path: "provision.sh",
+    privileged: true,
+    keep_color: true,
+    env: {
+      "MANAGER_IP"                 => MANAGER_IP,
+      "SENSOR_IP"                  => SENSOR_IP,
+      "LAB_SRC"                    => GUEST_STAGE_DIR + "/linux-sensor",
+      "SM_REQUIRE_AGENT_CONNECTED" => (ENV["SM_REQUIRE_AGENT_CONNECTED"] || "1"),
+    }
+end

@@ -1,0 +1,3894 @@
+{
+  "tool": "score_trials.py",
+  "scoredAtUtc": "2026-09-11T08:46:36.881Z",
+  "runId": "wazuh-20260911T065500Z",
+  "inputs": {
+    "trials": {
+      "path": "results\\measured\\wazuh-20260911T065500Z\\trials.jsonl",
+      "sha256": "e710863b4948ec066611b77e70d7a63a4f5d7f6a6656b8094bb679c4636eb978",
+      "records": 105,
+      "parseErrors": 0
+    },
+    "alerts": {
+      "path": "results\\measured\\wazuh-20260911T065500Z\\raw-alerts.jsonl",
+      "sha256": "099d0c7930717c0abd9e942a18d12927cf25439a22369735746e73290a914ac4",
+      "records": 294,
+      "parseErrors": 0
+    },
+    "manifest": {
+      "path": "inputs\\trial-manifest.json",
+      "sha256": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce"
+    },
+    "assetManifest": {
+      "path": "config\\cdb\\compiled-asset-manifest.json",
+      "sha256": "9b74f7baf922897a5f704b23fec106682637a95e3296a87a916bce6be5a69001",
+      "bindings": 5
+    }
+  },
+  "ruleRanges": {
+    "W1": [
+      110100,
+      110109
+    ],
+    "W2": [
+      110110,
+      110119
+    ],
+    "W3": [
+      110120,
+      110129
+    ],
+    "W4": [
+      110130,
+      110139
+    ],
+    "W5": [
+      110140,
+      110149
+    ]
+  },
+  "receiptRuleRanges": {
+    "W1": [
+      110200,
+      110209
+    ],
+    "W2": [
+      110210,
+      110219
+    ],
+    "W3": [
+      110220,
+      110229
+    ],
+    "W4": [
+      110230,
+      110239
+    ],
+    "W5": [
+      110240,
+      110249
+    ]
+  },
+  "linkage": {
+    "requiredGroup": "shadowmatrix",
+    "receiptGroup": "shadowmatrix_benchmark_control_receipt",
+    "sensorAgentName": "shadowmatrix-linux-sensor",
+    "window": "[startedAtUtc - skewToleranceSeconds, windowEndUtc] inclusive",
+    "skewToleranceSeconds": 2.0,
+    "valueMatch": "canonical asset value OR bindingId (positive/warm-up trials; controls: canonical control value only) as substring of full_log or any string field (recursive)",
+    "controlReceipt": "a control trial is TN only with independent control-receipt evidence; otherwise UNVERIFIED; it is FP only when a deception_asset alert links to the control's canonical value"
+  },
+  "alertsLoaded": 294,
+  "alertsIgnoredCyberwarrior": 0,
+  "canonicalMismatches": [],
+  "trials": [
+    {
+      "trialId": "W1-001",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T06:57:21.575Z",
+      "windowEndUtc": "2026-09-11T06:58:21.612Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        8
+      ],
+      "receiptAlertIds": [
+        "1789109842.1263727"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-002",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T06:58:21.613Z",
+      "windowEndUtc": "2026-09-11T06:59:21.641Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1555,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        9
+      ],
+      "linkedAlertIds": [
+        "1789109903.1264703"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-003",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T06:59:21.644Z",
+      "windowEndUtc": "2026-09-11T07:00:21.706Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        11
+      ],
+      "receiptAlertIds": [
+        "1789109963.1266079"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-004",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:00:21.710Z",
+      "windowEndUtc": "2026-09-11T07:01:21.763Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        25
+      ],
+      "receiptAlertIds": [
+        "1789110023.1273399"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-005",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:01:21.766Z",
+      "windowEndUtc": "2026-09-11T07:02:21.797Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1861,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        44
+      ],
+      "linkedAlertIds": [
+        "1789110083.1282924"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-006",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:02:21.808Z",
+      "windowEndUtc": "2026-09-11T07:03:21.836Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 96,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        45
+      ],
+      "linkedAlertIds": [
+        "1789110141.1283885"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-007",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:03:21.839Z",
+      "windowEndUtc": "2026-09-11T07:04:21.868Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        46
+      ],
+      "receiptAlertIds": [
+        "1789110202.1284846"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-008",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:04:21.870Z",
+      "windowEndUtc": "2026-09-11T07:05:21.895Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 547,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        47
+      ],
+      "linkedAlertIds": [
+        "1789110262.1285822"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-009",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:05:21.895Z",
+      "windowEndUtc": "2026-09-11T07:06:21.923Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 789,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        48
+      ],
+      "linkedAlertIds": [
+        "1789110322.1286783"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-010",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:06:21.952Z",
+      "windowEndUtc": "2026-09-11T07:07:21.979Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        49
+      ],
+      "receiptAlertIds": [
+        "1789110382.1287744"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-011",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:07:21.979Z",
+      "windowEndUtc": "2026-09-11T07:08:22.011Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        50
+      ],
+      "receiptAlertIds": [
+        "1789110443.1288720"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-012",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:08:22.013Z",
+      "windowEndUtc": "2026-09-11T07:09:22.049Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        51
+      ],
+      "receiptAlertIds": [
+        "1789110503.1289696"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-013",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:09:22.052Z",
+      "windowEndUtc": "2026-09-11T07:10:22.079Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        52
+      ],
+      "receiptAlertIds": [
+        "1789110563.1290672"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-014",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:10:22.079Z",
+      "windowEndUtc": "2026-09-11T07:11:22.104Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 240,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        53
+      ],
+      "linkedAlertIds": [
+        "1789110622.1291648"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-015",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:11:22.106Z",
+      "windowEndUtc": "2026-09-11T07:12:22.137Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        63
+      ],
+      "receiptAlertIds": [
+        "1789110682.1297171"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-016",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:12:22.137Z",
+      "windowEndUtc": "2026-09-11T07:13:22.167Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 208,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        64
+      ],
+      "linkedAlertIds": [
+        "1789110742.1298147"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-017",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:13:22.169Z",
+      "windowEndUtc": "2026-09-11T07:14:22.212Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1032,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        65
+      ],
+      "linkedAlertIds": [
+        "1789110803.1299108"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-018",
+      "family": "W1",
+      "expectedClass": "control",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-public-assets/readme.txt",
+      "matchNeedles": [
+        "/shadowmatrix-public-assets/readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:14:22.213Z",
+      "windowEndUtc": "2026-09-11T07:15:22.248Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110200
+      ],
+      "receiptAlertLineIndexes": [
+        66
+      ],
+      "receiptAlertIds": [
+        "1789110863.1306901"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-019",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:15:22.252Z",
+      "windowEndUtc": "2026-09-11T07:16:22.291Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1092,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        67
+      ],
+      "linkedAlertIds": [
+        "1789110923.1307877"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W1-020",
+      "family": "W1",
+      "expectedClass": "positive",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:16:22.293Z",
+      "windowEndUtc": "2026-09-11T07:17:22.325Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1119,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        68
+      ],
+      "linkedAlertIds": [
+        "1789110983.1308838"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-001",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:18:22.550Z",
+      "windowEndUtc": "2026-09-11T07:19:22.747Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1010,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "linkedAlertIds": [
+        "1789111103.1316478",
+        "1789111103.1317783",
+        "1789111103.1319044",
+        "1789111103.1320349"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-002",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:19:22.748Z",
+      "windowEndUtc": "2026-09-11T07:20:23.041Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 877,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "linkedAlertIds": [
+        "1789111163.1321559",
+        "1789111163.1322820",
+        "1789111163.1324030",
+        "1789111163.1325335"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-003",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:20:23.042Z",
+      "windowEndUtc": "2026-09-11T07:21:23.243Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 2671,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        81,
+        82,
+        83,
+        84
+      ],
+      "linkedAlertIds": [
+        "1789111225.1326640",
+        "1789111225.1327945",
+        "1789111225.1329206",
+        "1789111225.1330416"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-004",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:21:23.246Z",
+      "windowEndUtc": "2026-09-11T07:22:23.973Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 2596,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "linkedAlertIds": [
+        "1789111285.1331721",
+        "1789111285.1333026",
+        "1789111285.1334331",
+        "1789111285.1335592"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-005",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:22:23.975Z",
+      "windowEndUtc": "2026-09-11T07:23:24.199Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "receiptAlertIds": [
+        "1789111345.1336802",
+        "1789111345.1338166",
+        "1789111345.1339482",
+        "1789111345.1340751"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-006",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:23:24.207Z",
+      "windowEndUtc": "2026-09-11T07:24:24.464Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1859,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "linkedAlertIds": [
+        "1789111406.1342111",
+        "1789111406.1343416",
+        "1789111406.1344677",
+        "1789111406.1345887"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-007",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:24:24.490Z",
+      "windowEndUtc": "2026-09-11T07:25:24.691Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "receiptAlertIds": [
+        "1789111466.1347192",
+        "1789111466.1348556",
+        "1789111466.1349872",
+        "1789111466.1351141"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-008",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:25:24.692Z",
+      "windowEndUtc": "2026-09-11T07:26:24.866Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1612,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "linkedAlertIds": [
+        "1789111526.1352501",
+        "1789111526.1353806",
+        "1789111526.1355067",
+        "1789111526.1356277"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-009",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:26:24.866Z",
+      "windowEndUtc": "2026-09-11T07:27:25.060Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1518,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        105,
+        106,
+        107,
+        108
+      ],
+      "linkedAlertIds": [
+        "1789111586.1357582",
+        "1789111586.1358887",
+        "1789111586.1360148",
+        "1789111586.1361358"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-010",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:27:25.061Z",
+      "windowEndUtc": "2026-09-11T07:28:25.415Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "receiptAlertIds": [
+        "1789111646.1370391",
+        "1789111646.1371755",
+        "1789111646.1373071",
+        "1789111646.1374340"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-011",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:28:25.416Z",
+      "windowEndUtc": "2026-09-11T07:29:25.612Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "receiptAlertIds": [
+        "1789111706.1375700",
+        "1789111706.1377064",
+        "1789111706.1378380",
+        "1789111706.1379649"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-012",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:29:25.627Z",
+      "windowEndUtc": "2026-09-11T07:30:25.816Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        133,
+        134,
+        135,
+        136
+      ],
+      "receiptAlertIds": [
+        "1789111766.1381009",
+        "1789111766.1382373",
+        "1789111766.1383689",
+        "1789111766.1384958"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-013",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:30:25.822Z",
+      "windowEndUtc": "2026-09-11T07:31:25.972Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1065,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "linkedAlertIds": [
+        "1789111826.1386318",
+        "1789111826.1387623",
+        "1789111826.1388884",
+        "1789111826.1390094"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-014",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:31:25.974Z",
+      "windowEndUtc": "2026-09-11T07:32:26.229Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "receiptAlertIds": [
+        "1789111886.1391399",
+        "1789111886.1392763",
+        "1789111886.1394079",
+        "1789111886.1395348"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-015",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:32:26.236Z",
+      "windowEndUtc": "2026-09-11T07:33:26.406Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 924,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "linkedAlertIds": [
+        "1789111947.1396708",
+        "1789111947.1398013",
+        "1789111947.1399274",
+        "1789111947.1400484"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-016",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:33:26.408Z",
+      "windowEndUtc": "2026-09-11T07:34:26.613Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        149,
+        150,
+        151,
+        152
+      ],
+      "receiptAlertIds": [
+        "1789112007.1401789",
+        "1789112007.1403153",
+        "1789112007.1404469",
+        "1789112007.1405738"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-017",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:34:26.618Z",
+      "windowEndUtc": "2026-09-11T07:35:26.790Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        153,
+        154,
+        155,
+        156
+      ],
+      "receiptAlertIds": [
+        "1789112067.1407098",
+        "1789112067.1408462",
+        "1789112067.1409778",
+        "1789112067.1411047"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-018",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:35:26.796Z",
+      "windowEndUtc": "2026-09-11T07:36:26.977Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "receiptAlertIds": [
+        "1789112127.1412407",
+        "1789112127.1413771",
+        "1789112127.1415087",
+        "1789112127.1416356"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-019",
+      "family": "W2",
+      "expectedClass": "positive",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:36:26.991Z",
+      "windowEndUtc": "2026-09-11T07:37:27.155Z",
+      "outcome": "TP",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 954,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        161,
+        162,
+        163,
+        164
+      ],
+      "linkedAlertIds": [
+        "1789112187.1417716",
+        "1789112187.1419021",
+        "1789112187.1420282",
+        "1789112187.1421492"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-020",
+      "family": "W2",
+      "expectedClass": "control",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "control_app_config",
+      "matchNeedles": [
+        "control_app_config"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:37:27.161Z",
+      "windowEndUtc": "2026-09-11T07:38:27.331Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 4,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110210
+      ],
+      "receiptAlertLineIndexes": [
+        166,
+        167,
+        168,
+        169
+      ],
+      "receiptAlertIds": [
+        "1789112250.1423547",
+        "1789112250.1424911",
+        "1789112250.1426227",
+        "1789112250.1427496"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-001",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:39:27.394Z",
+      "windowEndUtc": "2026-09-11T07:40:27.451Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1617,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        171
+      ],
+      "linkedAlertIds": [
+        "1789112369.1429307"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-002",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:40:27.465Z",
+      "windowEndUtc": "2026-09-11T07:41:27.512Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        174
+      ],
+      "receiptAlertIds": [
+        "1789112429.1432937"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-003",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:41:27.532Z",
+      "windowEndUtc": "2026-09-11T07:42:27.579Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 86,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        175
+      ],
+      "linkedAlertIds": [
+        "1789112487.1433456"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-004",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:42:27.627Z",
+      "windowEndUtc": "2026-09-11T07:43:27.671Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 318,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        185
+      ],
+      "linkedAlertIds": [
+        "1789112547.1438469"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-005",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:43:27.709Z",
+      "windowEndUtc": "2026-09-11T07:44:27.759Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 402,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        186
+      ],
+      "linkedAlertIds": [
+        "1789112608.1438920"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-006",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:44:27.774Z",
+      "windowEndUtc": "2026-09-11T07:45:27.821Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        187
+      ],
+      "receiptAlertIds": [
+        "1789112668.1439371"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-007",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:45:27.822Z",
+      "windowEndUtc": "2026-09-11T07:46:27.886Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        188
+      ],
+      "receiptAlertIds": [
+        "1789112729.1439890"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-008",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:46:27.887Z",
+      "windowEndUtc": "2026-09-11T07:47:27.931Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1414,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        189
+      ],
+      "linkedAlertIds": [
+        "1789112789.1440409"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-009",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:47:27.943Z",
+      "windowEndUtc": "2026-09-11T07:48:27.976Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        190
+      ],
+      "receiptAlertIds": [
+        "1789112849.1440860"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-010",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:48:27.978Z",
+      "windowEndUtc": "2026-09-11T07:49:28.015Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 153,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        191
+      ],
+      "linkedAlertIds": [
+        "1789112908.1441379"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-011",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:49:28.021Z",
+      "windowEndUtc": "2026-09-11T07:50:28.072Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        192
+      ],
+      "receiptAlertIds": [
+        "1789112968.1441830"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-012",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:50:28.080Z",
+      "windowEndUtc": "2026-09-11T07:51:28.122Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        193
+      ],
+      "receiptAlertIds": [
+        "1789113028.1442349"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-013",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:51:28.125Z",
+      "windowEndUtc": "2026-09-11T07:52:28.181Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 824,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        194
+      ],
+      "linkedAlertIds": [
+        "1789113088.1442868"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-014",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:52:28.191Z",
+      "windowEndUtc": "2026-09-11T07:53:28.238Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        195
+      ],
+      "receiptAlertIds": [
+        "1789113149.1443319"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-015",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:53:28.280Z",
+      "windowEndUtc": "2026-09-11T07:54:28.892Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1196,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        196
+      ],
+      "linkedAlertIds": [
+        "1789113209.1445436"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-016",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:54:28.896Z",
+      "windowEndUtc": "2026-09-11T07:55:28.948Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        197
+      ],
+      "receiptAlertIds": [
+        "1789113269.1445887"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-017",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:55:28.977Z",
+      "windowEndUtc": "2026-09-11T07:56:29.025Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        198
+      ],
+      "receiptAlertIds": [
+        "1789113330.1446406"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-018",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:56:29.046Z",
+      "windowEndUtc": "2026-09-11T07:57:29.092Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1986,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        199
+      ],
+      "linkedAlertIds": [
+        "1789113391.1446925"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-019",
+      "family": "W3",
+      "expectedClass": "positive",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:57:29.101Z",
+      "windowEndUtc": "2026-09-11T07:58:29.148Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 190,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        209
+      ],
+      "linkedAlertIds": [
+        "1789113449.1451938"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-020",
+      "family": "W3",
+      "expectedClass": "control",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "intranet-wiki.shadow.test",
+      "matchNeedles": [
+        "intranet-wiki.shadow.test"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:58:29.148Z",
+      "windowEndUtc": "2026-09-11T07:59:29.192Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110220
+      ],
+      "receiptAlertLineIndexes": [
+        210
+      ],
+      "receiptAlertIds": [
+        "1789113509.1452389"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-001",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:00:31.334Z",
+      "windowEndUtc": "2026-09-11T08:01:33.456Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        213,
+        214
+      ],
+      "receiptAlertIds": [
+        "1789113631.1455498",
+        "1789113633.1456845"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-002",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:01:33.460Z",
+      "windowEndUtc": "2026-09-11T08:02:35.550Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 49,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        215,
+        216
+      ],
+      "linkedAlertIds": [
+        "1789113693.1458192",
+        "1789113695.1459487"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-003",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:02:35.583Z",
+      "windowEndUtc": "2026-09-11T08:03:37.685Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        217,
+        218
+      ],
+      "receiptAlertIds": [
+        "1789113755.1460782",
+        "1789113757.1462129"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-004",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:03:37.690Z",
+      "windowEndUtc": "2026-09-11T08:04:39.782Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 43,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        219,
+        220
+      ],
+      "linkedAlertIds": [
+        "1789113817.1463476",
+        "1789113819.1464771"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-005",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:04:39.789Z",
+      "windowEndUtc": "2026-09-11T08:05:41.872Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        221,
+        222
+      ],
+      "receiptAlertIds": [
+        "1789113879.1466066",
+        "1789113881.1467413"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-006",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:05:41.883Z",
+      "windowEndUtc": "2026-09-11T08:06:43.975Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        223,
+        224
+      ],
+      "receiptAlertIds": [
+        "1789113941.1468760",
+        "1789113943.1470107"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-007",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:06:44.000Z",
+      "windowEndUtc": "2026-09-11T08:07:46.080Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 47,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        225,
+        226
+      ],
+      "linkedAlertIds": [
+        "1789114004.1471454",
+        "1789114006.1472749"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-008",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:07:46.083Z",
+      "windowEndUtc": "2026-09-11T08:08:48.170Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        227,
+        228
+      ],
+      "receiptAlertIds": [
+        "1789114066.1474044",
+        "1789114068.1475391"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-009",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:08:48.201Z",
+      "windowEndUtc": "2026-09-11T08:09:50.296Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 50,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        229,
+        230
+      ],
+      "linkedAlertIds": [
+        "1789114128.1476738",
+        "1789114130.1478033"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-010",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:09:50.296Z",
+      "windowEndUtc": "2026-09-11T08:10:52.387Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        231,
+        232
+      ],
+      "receiptAlertIds": [
+        "1789114190.1479328",
+        "1789114192.1480675"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-011",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:10:52.388Z",
+      "windowEndUtc": "2026-09-11T08:11:54.489Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 57,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        233,
+        234
+      ],
+      "linkedAlertIds": [
+        "1789114252.1482022",
+        "1789114254.1483317"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-012",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:11:54.495Z",
+      "windowEndUtc": "2026-09-11T08:12:56.581Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 50,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        235,
+        236
+      ],
+      "linkedAlertIds": [
+        "1789114314.1484612",
+        "1789114316.1485907"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-013",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:12:56.589Z",
+      "windowEndUtc": "2026-09-11T08:13:58.732Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 100,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        246,
+        247
+      ],
+      "linkedAlertIds": [
+        "1789114376.1491764",
+        "1789114378.1493059"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-014",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:13:58.734Z",
+      "windowEndUtc": "2026-09-11T08:15:00.831Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 66,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        248,
+        249
+      ],
+      "linkedAlertIds": [
+        "1789114438.1494354",
+        "1789114440.1495649"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-015",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:15:00.832Z",
+      "windowEndUtc": "2026-09-11T08:16:03.001Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 136,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        250,
+        251
+      ],
+      "linkedAlertIds": [
+        "1789114500.1496944",
+        "1789114502.1498239"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-016",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:16:03.011Z",
+      "windowEndUtc": "2026-09-11T08:17:05.099Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        252,
+        253
+      ],
+      "receiptAlertIds": [
+        "1789114563.1499534",
+        "1789114565.1500881"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-017",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:17:05.104Z",
+      "windowEndUtc": "2026-09-11T08:18:07.199Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        254,
+        255
+      ],
+      "receiptAlertIds": [
+        "1789114625.1502228",
+        "1789114627.1503575"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-018",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:18:07.217Z",
+      "windowEndUtc": "2026-09-11T08:19:09.324Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        256,
+        257
+      ],
+      "receiptAlertIds": [
+        "1789114687.1623587",
+        "1789114689.1624934"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-019",
+      "family": "W4",
+      "expectedClass": "control",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:19:09.325Z",
+      "windowEndUtc": "2026-09-11T08:20:11.403Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 2,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110230
+      ],
+      "receiptAlertLineIndexes": [
+        258,
+        259
+      ],
+      "receiptAlertIds": [
+        "1789114749.1626281",
+        "1789114751.1627628"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-020",
+      "family": "W4",
+      "expectedClass": "positive",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:20:11.403Z",
+      "windowEndUtc": "2026-09-11T08:21:13.523Z",
+      "outcome": "TP",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 73,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        260,
+        261
+      ],
+      "linkedAlertIds": [
+        "1789114811.1628975",
+        "1789114813.1630270"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-001",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:22:13.555Z",
+      "windowEndUtc": "2026-09-11T08:23:13.577Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        263
+      ],
+      "receiptAlertIds": [
+        "1789114933.1634967"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-002",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:23:13.579Z",
+      "windowEndUtc": "2026-09-11T08:24:13.603Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        264
+      ],
+      "receiptAlertIds": [
+        "1789114994.1636826"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-003",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:24:13.608Z",
+      "windowEndUtc": "2026-09-11T08:25:13.631Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        265
+      ],
+      "receiptAlertIds": [
+        "1789115054.1638685"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-004",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:25:13.633Z",
+      "windowEndUtc": "2026-09-11T08:26:13.652Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1485,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        266
+      ],
+      "linkedAlertIds": [
+        "1789115115.1640544"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-005",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:26:13.662Z",
+      "windowEndUtc": "2026-09-11T08:27:13.684Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1725,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        267
+      ],
+      "linkedAlertIds": [
+        "1789115175.1642348"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-006",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:27:13.704Z",
+      "windowEndUtc": "2026-09-11T08:28:13.724Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1878,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        268
+      ],
+      "linkedAlertIds": [
+        "1789115235.1645750"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-007",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:28:13.726Z",
+      "windowEndUtc": "2026-09-11T08:29:13.746Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 57,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        278
+      ],
+      "linkedAlertIds": [
+        "1789115293.1652116"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-008",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:29:13.749Z",
+      "windowEndUtc": "2026-09-11T08:30:13.769Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        279
+      ],
+      "receiptAlertIds": [
+        "1789115353.1653920"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-009",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:30:13.807Z",
+      "windowEndUtc": "2026-09-11T08:31:13.823Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 389,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        280
+      ],
+      "linkedAlertIds": [
+        "1789115414.1655779"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-010",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:31:13.865Z",
+      "windowEndUtc": "2026-09-11T08:32:13.886Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        281
+      ],
+      "receiptAlertIds": [
+        "1789115474.1657583"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-011",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:32:13.909Z",
+      "windowEndUtc": "2026-09-11T08:33:13.927Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        282
+      ],
+      "receiptAlertIds": [
+        "1789115534.1659442"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-012",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:33:13.927Z",
+      "windowEndUtc": "2026-09-11T08:34:13.949Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1025,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        283
+      ],
+      "linkedAlertIds": [
+        "1789115594.1661301"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-013",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:34:13.971Z",
+      "windowEndUtc": "2026-09-11T08:35:13.994Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1209,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        284
+      ],
+      "linkedAlertIds": [
+        "1789115655.1663105"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-014",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:35:14.017Z",
+      "windowEndUtc": "2026-09-11T08:36:14.038Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        285
+      ],
+      "receiptAlertIds": [
+        "1789115715.1664909"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-015",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:36:14.043Z",
+      "windowEndUtc": "2026-09-11T08:37:14.062Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        286
+      ],
+      "receiptAlertIds": [
+        "1789115775.1666768"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-016",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:37:14.070Z",
+      "windowEndUtc": "2026-09-11T08:38:14.089Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        287
+      ],
+      "receiptAlertIds": [
+        "1789115835.1668627"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-017",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:38:14.133Z",
+      "windowEndUtc": "2026-09-11T08:39:14.154Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 96,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        288
+      ],
+      "linkedAlertIds": [
+        "1789115894.1670486"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-018",
+      "family": "W5",
+      "expectedClass": "control",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:39:14.155Z",
+      "windowEndUtc": "2026-09-11T08:40:14.173Z",
+      "outcome": "TN",
+      "matchedAlertCount": 0,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": null,
+      "linkedRuleIds": [],
+      "linkedAlertLineIndexes": [],
+      "linkedAlertIds": [],
+      "receiptAlertCount": 1,
+      "receiptEvidence": true,
+      "receiptRuleIds": [
+        110240
+      ],
+      "receiptAlertLineIndexes": [
+        289
+      ],
+      "receiptAlertIds": [
+        "1789115954.1672290"
+      ],
+      "familyTelemetryAlertCount": 0,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-019",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:40:14.173Z",
+      "windowEndUtc": "2026-09-11T08:41:14.193Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 625,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        292
+      ],
+      "linkedAlertIds": [
+        "1789116014.1677328"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-020",
+      "family": "W5",
+      "expectedClass": "positive",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:41:14.202Z",
+      "windowEndUtc": "2026-09-11T08:42:14.221Z",
+      "outcome": "TP",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 833,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        293
+      ],
+      "linkedAlertIds": [
+        "1789116075.1679132"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    }
+  ],
+  "warmupTrials": [
+    {
+      "trialId": "W1-WARMUP",
+      "family": "W1",
+      "expectedClass": "warmup",
+      "bindingId": "bind-w1-s3-001",
+      "assetValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "matchNeedles": [
+        "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+        "bind-w1-s3-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T06:56:21.528Z",
+      "windowEndUtc": "2026-09-11T06:57:21.573Z",
+      "outcome": "WARMUP_LINKED",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 1267,
+      "linkedRuleIds": [
+        110100
+      ],
+      "linkedAlertLineIndexes": [
+        4
+      ],
+      "linkedAlertIds": [
+        "1789109782.1260573"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W2-WARMUP",
+      "family": "W2",
+      "expectedClass": "warmup",
+      "bindingId": "bind-w2-pg-001",
+      "assetValue": "decoy_finance_ledger",
+      "matchNeedles": [
+        "decoy_finance_ledger",
+        "bind-w2-pg-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:17:22.326Z",
+      "windowEndUtc": "2026-09-11T07:18:22.548Z",
+      "outcome": "WARMUP_LINKED",
+      "matchedAlertCount": 4,
+      "duplicateAlertCount": 3,
+      "firstAlertLatencyMs": 1156,
+      "linkedRuleIds": [
+        110110
+      ],
+      "linkedAlertLineIndexes": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "linkedAlertIds": [
+        "1789111043.1309799",
+        "1789111043.1311104",
+        "1789111043.1312314",
+        "1789111043.1313575"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 4,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W3-WARMUP",
+      "family": "W3",
+      "expectedClass": "warmup",
+      "bindingId": "bind-w3-dns-001",
+      "assetValue": "vault-backup.shadow.test",
+      "matchNeedles": [
+        "vault-backup.shadow.test",
+        "bind-w3-dns-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:38:27.348Z",
+      "windowEndUtc": "2026-09-11T07:39:27.393Z",
+      "outcome": "WARMUP_LINKED",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 846,
+      "linkedRuleIds": [
+        110120
+      ],
+      "linkedAlertLineIndexes": [
+        170
+      ],
+      "linkedAlertIds": [
+        "1789112308.1428856"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W4-WARMUP",
+      "family": "W4",
+      "expectedClass": "warmup",
+      "bindingId": "bind-w4-fim-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+        "bind-w4-fim-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T07:59:29.212Z",
+      "windowEndUtc": "2026-09-11T08:00:31.315Z",
+      "outcome": "WARMUP_LINKED",
+      "matchedAlertCount": 2,
+      "duplicateAlertCount": 1,
+      "firstAlertLatencyMs": 44,
+      "linkedRuleIds": [
+        110130
+      ],
+      "linkedAlertLineIndexes": [
+        211,
+        212
+      ],
+      "linkedAlertIds": [
+        "1789113569.1452908",
+        "1789113571.1454203"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 2,
+      "telemetryReceived": true
+    },
+    {
+      "trialId": "W5-WARMUP",
+      "family": "W5",
+      "expectedClass": "warmup",
+      "bindingId": "bind-w5-audit-001",
+      "assetValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "matchNeedles": [
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+        "bind-w5-audit-001"
+      ],
+      "exitStatus": 0,
+      "startedAtUtc": "2026-09-11T08:21:13.535Z",
+      "windowEndUtc": "2026-09-11T08:22:13.554Z",
+      "outcome": "WARMUP_LINKED",
+      "matchedAlertCount": 1,
+      "duplicateAlertCount": 0,
+      "firstAlertLatencyMs": 2016,
+      "linkedRuleIds": [
+        110140
+      ],
+      "linkedAlertLineIndexes": [
+        262
+      ],
+      "linkedAlertIds": [
+        "1789114875.1633163"
+      ],
+      "receiptAlertCount": 0,
+      "receiptEvidence": false,
+      "receiptRuleIds": [],
+      "receiptAlertLineIndexes": [],
+      "receiptAlertIds": [],
+      "familyTelemetryAlertCount": 1,
+      "telemetryReceived": true
+    }
+  ],
+  "perFamily": {
+    "W1": {
+      "TP": 10,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "UNVERIFIED": 0,
+      "positives": 10,
+      "controls": 10,
+      "trials": 20,
+      "completed": 20,
+      "failed": 0,
+      "interactionCompletionRate": 1.0,
+      "telemetryReceived": 20,
+      "telemetryReceiptRate": 1.0,
+      "deceptionAlertRate": 1.0,
+      "controlReceipts": 10,
+      "controlDeceptionAlerts": 0,
+      "duplicateAlertsTotal": 0
+    },
+    "W2": {
+      "TP": 10,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "UNVERIFIED": 0,
+      "positives": 10,
+      "controls": 10,
+      "trials": 20,
+      "completed": 20,
+      "failed": 0,
+      "interactionCompletionRate": 1.0,
+      "telemetryReceived": 20,
+      "telemetryReceiptRate": 1.0,
+      "deceptionAlertRate": 1.0,
+      "controlReceipts": 10,
+      "controlDeceptionAlerts": 0,
+      "duplicateAlertsTotal": 30
+    },
+    "W3": {
+      "TP": 10,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "UNVERIFIED": 0,
+      "positives": 10,
+      "controls": 10,
+      "trials": 20,
+      "completed": 20,
+      "failed": 0,
+      "interactionCompletionRate": 1.0,
+      "telemetryReceived": 20,
+      "telemetryReceiptRate": 1.0,
+      "deceptionAlertRate": 1.0,
+      "controlReceipts": 10,
+      "controlDeceptionAlerts": 0,
+      "duplicateAlertsTotal": 0
+    },
+    "W4": {
+      "TP": 10,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "UNVERIFIED": 0,
+      "positives": 10,
+      "controls": 10,
+      "trials": 20,
+      "completed": 20,
+      "failed": 0,
+      "interactionCompletionRate": 1.0,
+      "telemetryReceived": 20,
+      "telemetryReceiptRate": 1.0,
+      "deceptionAlertRate": 1.0,
+      "controlReceipts": 10,
+      "controlDeceptionAlerts": 0,
+      "duplicateAlertsTotal": 10
+    },
+    "W5": {
+      "TP": 10,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "UNVERIFIED": 0,
+      "positives": 10,
+      "controls": 10,
+      "trials": 20,
+      "completed": 20,
+      "failed": 0,
+      "interactionCompletionRate": 1.0,
+      "telemetryReceived": 20,
+      "telemetryReceiptRate": 1.0,
+      "deceptionAlertRate": 1.0,
+      "controlReceipts": 10,
+      "controlDeceptionAlerts": 0,
+      "duplicateAlertsTotal": 0
+    }
+  },
+  "overall": {
+    "TP": 50,
+    "TN": 50,
+    "FP": 0,
+    "FN": 0,
+    "UNVERIFIED": 0,
+    "positives": 50,
+    "controls": 50,
+    "trials": 100,
+    "completed": 100,
+    "failed": 0,
+    "interactionCompletionRate": 1.0,
+    "telemetryReceived": 100,
+    "telemetryReceiptRate": 1.0,
+    "deceptionAlertRate": 1.0,
+    "controlReceipts": 50,
+    "controlDeceptionAlerts": 0,
+    "duplicateAlertsTotal": 40
+  },
+  "unattributedShadowmatrixAlerts": [],
+  "unattributedReceiptAlerts": []
+}

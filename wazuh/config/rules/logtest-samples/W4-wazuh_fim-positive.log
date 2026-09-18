@@ -1,0 +1,1 @@
+UNCALIBRATED: syscheck events cannot be replayed through wazuh-logtest as plain text; calibration must capture the alert JSON for file /opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx from alerts.json and record it here.

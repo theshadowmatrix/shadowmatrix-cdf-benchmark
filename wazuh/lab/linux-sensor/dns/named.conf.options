@@ -1,0 +1,45 @@
+// ShadowMatrix BIND9 options (CONTRACT.md section 2).
+// Installed by provision.sh as /etc/bind/named.conf.options (original kept as
+// named.conf.options.shadowmatrix-orig).
+// Listens ONLY on loopback and the host-only lab address, port 1053.
+// Non-recursive, authoritative only, so no traffic leaves the lab.
+options {
+    directory "/var/cache/bind";
+
+    listen-on port 1053 { 127.0.0.1; 192.168.56.24; };
+    listen-on-v6 { none; };
+
+    recursion no;
+    allow-recursion { none; };
+    allow-query { 127.0.0.1; 192.168.56.0/24; };
+    allow-transfer { none; };
+    allow-update { none; };
+
+    dnssec-validation no;
+    minimal-responses yes;
+    version "shadowmatrix-lab";
+
+    // Query logging on from start (also toggleable with rndc querylog).
+    querylog yes;
+};
+
+logging {
+    // Contract: query log to /opt/shadowmatrix-wazuh-lab/logs/named/query.log,
+    // print-time yes. Line shape expected (BIND 9.18):
+    // 10-Sep-2026 19:44:12.123 client @0x7f... 127.0.0.1#54321 (vault-backup.shadow.test): query: vault-backup.shadow.test IN A +E(0) (127.0.0.1)
+    channel shadowmatrix_querylog {
+        file "/opt/shadowmatrix-wazuh-lab/logs/named/query.log" versions 3 size 50m;
+        severity info;
+        print-time yes;
+        print-severity no;
+        print-category no;
+    };
+    category queries { shadowmatrix_querylog; };
+
+    channel default_syslog_lab {
+        syslog daemon;
+        severity info;
+    };
+    category default { default_syslog_lab; };
+    category security { default_syslog_lab; };
+};

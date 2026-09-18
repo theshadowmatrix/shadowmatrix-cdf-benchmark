@@ -1,0 +1,102 @@
+{
+  "adapter": "compile-plan-to-wazuh",
+  "adapterVersion": "1.0.0",
+  "entries": [
+    {
+      "actions": [
+        "GetObject"
+      ],
+      "alertLevel": 12,
+      "assetType": "cloud_resource",
+      "bindingId": "bind-w1-s3-001",
+      "canonicalValue": "/shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "canonicalValueSha256": "da59275a3f7741b2fb3d792efc74938ca80d2afb97a5b737f942cf8e26e6e8d3",
+      "endpoint": "shadowmatrix-linux-sensor",
+      "family": "W1",
+      "listFile": "cdb/shadowmatrix-cloud-resources",
+      "originalValue": "s3://shadowmatrix-finance-decoy/acquisition-plan.pdf",
+      "planId": "wazuh-study-plan-01",
+      "ruleId": 110100,
+      "sensor": "localstack_proxy_json",
+      "techniqueId": "SDF-DP06"
+    },
+    {
+      "actions": [
+        "connect",
+        "select"
+      ],
+      "alertLevel": 12,
+      "assetType": "database_name",
+      "bindingId": "bind-w2-pg-001",
+      "canonicalValue": "decoy_finance_ledger",
+      "canonicalValueSha256": "c39be5d8f096e7ee2af153b21e03ae07e7260d8077088d01c02bfd98215e3191",
+      "endpoint": "shadowmatrix-linux-sensor",
+      "family": "W2",
+      "listFile": "cdb/shadowmatrix-databases",
+      "originalValue": "decoy_finance_ledger",
+      "planId": "wazuh-study-plan-01",
+      "ruleId": 110110,
+      "sensor": "postgresql_jsonlog",
+      "techniqueId": "SDF-DP04"
+    },
+    {
+      "actions": [
+        "query"
+      ],
+      "alertLevel": 12,
+      "assetType": "hostname",
+      "bindingId": "bind-w3-dns-001",
+      "canonicalValue": "vault-backup.shadow.test",
+      "canonicalValueSha256": "c20d5441cdceadacec44bb0f1bb90b662e3186e8752f06a73647e9dc2d42e548",
+      "endpoint": "shadowmatrix-linux-sensor",
+      "family": "W3",
+      "listFile": "cdb/shadowmatrix-hostnames",
+      "originalValue": "vault-backup.shadow.test",
+      "planId": "wazuh-study-plan-01",
+      "ruleId": 110120,
+      "sensor": "bind9_querylog",
+      "techniqueId": "SDF-LR01"
+    },
+    {
+      "actions": [
+        "modified"
+      ],
+      "alertLevel": 12,
+      "assetType": "file_path",
+      "bindingId": "bind-w4-fim-001",
+      "canonicalValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "canonicalValueSha256": "ee518388b5e3b18e3516cb48c3ddb1814bd262e7ed9b3f4aff3f2617eb9a79ef",
+      "endpoint": "shadowmatrix-linux-sensor",
+      "family": "W4",
+      "listFile": "cdb/shadowmatrix-filepaths",
+      "originalValue": "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx",
+      "planId": "wazuh-study-plan-01",
+      "ruleId": 110130,
+      "sensor": "wazuh_fim",
+      "techniqueId": "SDF-DP02"
+    },
+    {
+      "actions": [
+        "read"
+      ],
+      "alertLevel": 12,
+      "assetType": "file_path",
+      "bindingId": "bind-w5-audit-001",
+      "canonicalValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "canonicalValueSha256": "b5fa947ede41fa6b6f069b3344c502c3b9a18c24d96d0eb69f7bb2924cbdefb6",
+      "endpoint": "shadowmatrix-linux-sensor",
+      "family": "W5",
+      "listFile": "cdb/shadowmatrix-filepaths",
+      "originalValue": "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key",
+      "planId": "wazuh-study-plan-01",
+      "ruleId": 110140,
+      "sensor": "linux_auditd",
+      "techniqueId": "SDF-DP06"
+    }
+  ],
+  "manifestVersion": "1.0.0",
+  "planId": "wazuh-study-plan-01",
+  "planSha256": "3752dd3d65271cf0d6099039ee8727639e5d67aec99c22609e064981947f095e",
+  "profileCalibrated": true,
+  "profileSha256": "fc4412682313f7c0bdd7a12291e1e7d580e948d32b3406c3e078d6ad7dcf4f78"
+}

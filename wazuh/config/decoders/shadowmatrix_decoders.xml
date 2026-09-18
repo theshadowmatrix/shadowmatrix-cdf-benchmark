@@ -1,0 +1,39 @@
+<!--
+  ShadowMatrix custom decoder for family W3 (BIND9 query log).
+  Status: INITIAL GUESS, not yet proven by calibration, but REQUIRED by the
+  shipped W3 rule: adapter/calibration-profile.json sets the W3 parentCondition
+  to <decoded_as>shadowmatrix-bind9-querylog</decoded_as> (rule 110120), so this
+  file MUST be placed in the deployment directory's decoders/ folder (RUNBOOK
+  section 6 uploads it when present) on every deploy, including the first
+  calibration deploy. CONTRACT.md section 1 permits a custom decoder when stock
+  decoders are insufficient; the structural reason is given below, and
+  calibration confirms it with wazuh-logtest (decoder.name must equal
+  shadowmatrix-bind9-querylog and data.url the qname).
+
+  Why a candidate exists before calibration: the contract writes the BIND query
+  log to a FILE channel (/opt/shadowmatrix-wazuh-lab/logs/named/query.log,
+  print-time yes). File-channel lines carry no syslog header, and the stock
+  "named" decoder (ruleset/decoders/0155-named_decoders.xml) is anchored on
+  <program_name>^named</program_name>, so it cannot match. This decoder matches
+  the file-channel line shape instead and exposes the SAME field names as the
+  stock named-query decoder (srcip, url) so the adapter's list field stays "url".
+
+  Expected line (BIND 9.18, Ubuntu 24.04):
+  10-Sep-2026 19:44:12.123 client @0x7f2a3c001234 127.0.0.1#54321 (vault-backup.shadow.test): query: vault-backup.shadow.test IN A +E(0) (127.0.0.1)
+
+  Calibration fallback if this does not decode: log category "queries" to a
+  second channel "syslog daemon" and read journald in the agent with a
+  SYSLOG_IDENTIFIER=named filter; the stock decoder then applies (parent rule
+  12100, field url). Record whichever path works in calibration-profile.json.
+-->
+<decoder name="shadowmatrix-bind9-querylog">
+  <prematch>^\d\d-\w\w\w-\d\d\d\d \d\d:\d\d:\d\d.\d\d\d client </prematch>
+  <!-- After the prematch the text is "@0x7f2a3c001234 127.0.0.1#54321 (qname): query: qname IN A ...".
+       OS_Regex does not backtrack, so the client pointer is consumed as exactly one
+       token plus one space (^\S+ ) before srcip is captured; the earlier "^\.*(\S+)#"
+       form was ambiguous. Calibration MUST verify with wazuh-logtest that the decoded
+       url equals the qname exactly (lowercase, no trailing dot) before relying on the
+       shadowmatrix-hostnames list; record the result in adapter/calibration-profile.json. -->
+  <regex offset="after_prematch">^\S+ (\S+)#\d+ \S+: query: (\S+) IN (\S+) </regex>
+  <order>srcip,url,query_type</order>
+</decoder>

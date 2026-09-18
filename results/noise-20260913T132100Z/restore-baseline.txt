@@ -1,0 +1,15 @@
+sensor 2026-09-13T13:21:04.489Z
+System clock synchronized: yes
+              NTP service: active
+---baseline
+050eedb6e217ba6b7e43791dee53232e02b7be5051c2b5f89594c4a9d1c8b829  /opt/shadowmatrix-wazuh-lab/fim/control-notes.txt
+7c49de4f0f2dafd8d42fcd8c6a57f33f6f7fd16ac011d7fb513df17f9ac6bf61  /opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx
+1b261e841f3de9d5c6b9f6739a5843f643861dcbfaf7100e5cebacddb28dca2b  /opt/shadowmatrix-wazuh-lab/audit/control-readme.txt
+bb80cd9c33c9dfba8418fc2b364ba1ce394234e5ea53015856538f7a55bf0314  /opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key
+/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt 126 644 vagrant:vagrant
+/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx 225 644 vagrant:vagrant
+/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt 130 644 vagrant:vagrant
+/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key 209 644 vagrant:vagrant
+/opt/shadowmatrix-wazuh-lab/fim 4096 755 root:root
+/opt/shadowmatrix-wazuh-lab/audit 4096 755 root:root
+7

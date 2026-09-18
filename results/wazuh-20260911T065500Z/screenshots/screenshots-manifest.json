@@ -1,0 +1,51 @@
+{
+  "base": "https://192.168.56.21",
+  "from": "2026-09-11T06:56:00.000Z",
+  "to": "2026-09-11T08:42:30.000Z",
+  "agentId": "002",
+  "playwright": "1.55.1",
+  "shots": [
+    {
+      "name": "01-threat-hunting-events",
+      "url": "/app/threat-hunting#/overview/?tab=general&tabView=discover&agentId=002&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2026-09-11T06:56:00.000Z',to:'2026-09-11T08:42:30.000Z'))&_q=(filters:!(),query:(language:kuery,query:'rule.groups:shadowmatrix'))",
+      "file": "01-threat-hunting-events.png",
+      "capturedAtUtc": "2026-09-11T08:48:55.645Z",
+      "ok": true
+    },
+    {
+      "name": "02-threat-hunting-dashboard",
+      "url": "/app/threat-hunting#/overview/?tab=general&tabView=dashboard&agentId=002&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2026-09-11T06:56:00.000Z',to:'2026-09-11T08:42:30.000Z'))&_q=(filters:!(),query:(language:kuery,query:'rule.groups:shadowmatrix'))",
+      "file": "02-threat-hunting-dashboard.png",
+      "capturedAtUtc": "2026-09-11T08:49:15.920Z",
+      "ok": true
+    },
+    {
+      "name": "03-discover",
+      "url": "/app/data-explorer/discover#?_a=(discover:(columns:!(agent.name,rule.id,rule.description,rule.level),isDirty:!f,sort:!()),metadata:(indexPattern:'wazuh-alerts-*',view:discover))&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2026-09-11T06:56:00.000Z',to:'2026-09-11T08:42:30.000Z'))&_q=(filters:!(),query:(language:kuery,query:'rule.groups:shadowmatrix'))",
+      "file": "03-discover.png",
+      "capturedAtUtc": "2026-09-11T08:49:31.997Z",
+      "ok": true
+    },
+    {
+      "name": "04-rules",
+      "url": "/app/rules#/manager/?tab=rules&search=shadowmatrix",
+      "file": "04-rules.png",
+      "capturedAtUtc": "2026-09-11T08:49:50.076Z",
+      "ok": true
+    },
+    {
+      "name": "05-cdb-lists",
+      "url": "/app/rules#/manager/?tab=lists",
+      "file": "05-cdb-lists.png",
+      "capturedAtUtc": "2026-09-11T08:50:02.176Z",
+      "ok": true
+    },
+    {
+      "name": "06-agent-sensor",
+      "url": "/app/endpoints-summary#/agents?tab=welcome&agent=002",
+      "file": "06-agent-sensor.png",
+      "capturedAtUtc": "2026-09-11T08:50:21.521Z",
+      "ok": true
+    }
+  ]
+}

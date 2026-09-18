@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-09-12T19:22:25.527Z",
+  "frameworkVersion": "0.1.0",
+  "validationType": "static artifact validation; not an operational effectiveness experiment",
+  "techniques": 42,
+  "uniqueTechniqueIds": 42,
+  "phases": 7,
+  "environments": 6,
+  "mappingEntries": 60,
+  "distinctAttackTechniqueIds": 34,
+  "distinctAttackIds": [
+    "T1003",
+    "T1005",
+    "T1016",
+    "T1018",
+    "T1021",
+    "T1039",
+    "T1046",
+    "T1048",
+    "T1053",
+    "T1057",
+    "T1059",
+    "T1069",
+    "T1070",
+    "T1071",
+    "T1078",
+    "T1080",
+    "T1082",
+    "T1083",
+    "T1087",
+    "T1110",
+    "T1119",
+    "T1190",
+    "T1195",
+    "T1199",
+    "T1203",
+    "T1210",
+    "T1552",
+    "T1555",
+    "T1570",
+    "T1589",
+    "T1590",
+    "T1592",
+    "T1595",
+    "T1596"
+  ],
+  "techniquesWithAttackMappings": 28,
+  "techniquesWithoutAttackMappings": 14,
+  "techniqueIdsWithoutAttackMappings": [
+    "SDF-PL02",
+    "SDF-PL06",
+    "SDF-AN01",
+    "SDF-AN02",
+    "SDF-AN03",
+    "SDF-AN04",
+    "SDF-AN05",
+    "SDF-AN06",
+    "SDF-RS01",
+    "SDF-RS02",
+    "SDF-RS03",
+    "SDF-RS04",
+    "SDF-RS05",
+    "SDF-RS06"
+  ],
+  "phaseCounts": {
+    "plan": 6,
+    "prepare": 6,
+    "deploy": 6,
+    "lure": 6,
+    "detect": 6,
+    "analyze": 6,
+    "respond": 6
+  },
+  "environmentCounts": {
+    "on-premise": 41,
+    "cloud-aws": 42,
+    "cloud-azure": 42,
+    "cloud-gcp": 42,
+    "hybrid": 42,
+    "ot-ics": 26
+  },
+  "categoryCounts": {
+    "applications-services": 8,
+    "data-documents": 9,
+    "endpoint-systems": 7,
+    "identity-access": 6,
+    "network-infrastructure": 12
+  },
+  "plannerBehavior": {
+    "case": "hybrid environment, intermediate maximum difficulty",
+    "objectiveProfiles": {
+      "early-warning": {
+        "eligibleTechniques": 27,
+        "firstThree": [
+          "SDF-PR04",
+          "SDF-PR05",
+          "SDF-DP02"
+        ],
+        "firstThreeScores": [
+          6,
+          6,
+          6
+        ]
+      },
+      "intelligence": {
+        "eligibleTechniques": 27,
+        "firstThree": [
+          "SDF-DT01",
+          "SDF-DT02",
+          "SDF-DT06"
+        ],
+        "firstThreeScores": [
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    "foundationalEarlyWarningEligibleByEnvironment": {
+      "on-premise": 6,
+      "cloud-aws": 6,
+      "cloud-azure": 6,
+      "cloud-gcp": 6,
+      "hybrid": 6,
+      "ot-ics": 4
+    },
+    "interpretation": "Objective profiles change ordering. Current AWS, Azure, GCP, and hybrid labels do not differentiate eligibility because all 42 records carry those labels."
+  },
+  "techniquesWithCodeExamples": 42,
+  "totalCodeExamples": 51
+}

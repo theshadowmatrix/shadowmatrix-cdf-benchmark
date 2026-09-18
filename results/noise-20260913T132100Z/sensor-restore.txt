@@ -1,0 +1,16 @@
+measured
+/opt/shadowmatrix-wazuh-lab/audit:
+control-readme.txt
+decoy-ssh-backup.key
+
+/opt/shadowmatrix-wazuh-lab/fim:
+control-notes.txt
+decoy-payroll-2026.xlsx
+shadowmatrix-postgres Up 2 days (healthy)
+shadowmatrix-localstack-proxy Up 2 days
+shadowmatrix-localstack Up 2 days (healthy)
+active
+active
+active
+1 /home/vagrant/.ssh/authorized_keys
+key-removed

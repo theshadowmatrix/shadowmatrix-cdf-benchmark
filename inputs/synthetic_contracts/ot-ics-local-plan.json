@@ -1,0 +1,357 @@
+{
+  "framework": "ShadowMatrix CDF",
+  "generatedAt": "2026-09-04T00:00:00.000Z",
+  "planMetadata": {
+    "environment": "ot-ics",
+    "capabilityLevel": "intermediate",
+    "objectives": [
+      "early-warning",
+      "intelligence"
+    ],
+    "frameworkVersion": "0.1.0",
+    "prioritisationMethod": "objective-profile-v1"
+  },
+  "attackMappingsFlat": [
+    "T1005",
+    "T1021",
+    "T1046",
+    "T1083",
+    "T1190",
+    "T1210",
+    "T1552",
+    "T1570"
+  ],
+  "techniques": [
+    {
+      "id": "SDF-PR03",
+      "name": "Service Emulation Engineering",
+      "phase": "prepare",
+      "difficulty": "intermediate",
+      "detectionValue": "high",
+      "timeToImplement": "1-2 weeks",
+      "costEstimate": "low",
+      "objectiveScore": 5,
+      "mitreTechniqueIds": [
+        "T1046",
+        "T1190"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1046",
+          "techniqueName": "Network Service Discovery",
+          "tactic": "Discovery",
+          "relationship": "counters"
+        },
+        {
+          "techniqueId": "T1190",
+          "techniqueName": "Exploit Public-Facing Application",
+          "tactic": "Initial Access",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Inventory production services",
+          "description": "Document all services running in production, including versions, configurations, and response behaviors that need to be emulated.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Select emulation approach",
+          "description": "Choose between real service instances (highest fidelity), open-source honeypot services (medium fidelity), or custom protocol emulators (lowest overhead).",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Deploy and configure services",
+          "description": "Install and configure selected services on decoy hosts. Ensure version strings, banners, and response headers match production.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Add interaction depth",
+          "description": "For high-priority services, add realistic content behind the service. A decoy web application should have pages, a decoy database should have tables and records.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 5,
+          "title": "Test service realism",
+          "description": "Use the same scanning and enumeration tools adversaries would use to verify that services present a realistic profile.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "hostnames": [
+          "plc-line7.shadow.test"
+        ],
+        "urls": [
+          "modbus://127.0.0.1:1502/unit/7"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DP01",
+      "name": "Honeypot Placement",
+      "phase": "deploy",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "3-7 days",
+      "costEstimate": "low",
+      "objectiveScore": 7,
+      "mitreTechniqueIds": [
+        "T1021",
+        "T1570",
+        "T1210"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1021",
+          "techniqueName": "Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1570",
+          "techniqueName": "Lateral Tool Transfer",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1210",
+          "techniqueName": "Exploitation of Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Identify placement locations",
+          "description": "Based on the architecture blueprint, identify network segments and subnets where honeypots will provide the best coverage along likely adversary paths.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Select honeypot type",
+          "description": "Choose between low-interaction (port listeners, banner emulators) and high-interaction (full OS, real services) honeypots based on intelligence objectives and resource availability.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Deploy and configure",
+          "description": "Install honeypot systems at designated locations. Configure services, network profiles, and system artifacts to match the expected profile for each location.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Validate monitoring coverage",
+          "description": "Confirm that all honeypot interactions are being captured and forwarded to the monitoring pipeline. Test by generating synthetic interactions.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 5,
+          "title": "Document and communicate",
+          "description": "Document honeypot locations, configurations, and expected alert profiles. Communicate to SOC and IR teams so they can appropriately triage deception alerts.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "ipAddresses": [
+          "127.0.0.2"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DP02",
+      "name": "Canary Token Distribution",
+      "phase": "deploy",
+      "difficulty": "foundational",
+      "detectionValue": "critical",
+      "timeToImplement": "1-3 days",
+      "costEstimate": "minimal",
+      "objectiveScore": 9,
+      "mitreTechniqueIds": [
+        "T1083",
+        "T1005",
+        "T1552"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1083",
+          "techniqueName": "File and Directory Discovery",
+          "tactic": "Discovery",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1005",
+          "techniqueName": "Data from Local System",
+          "tactic": "Collection",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1552",
+          "techniqueName": "Unsecured Credentials",
+          "tactic": "Credential Access",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Select canary token types",
+          "description": "Choose from available token types: DNS tokens, HTTP tokens, document tokens (Word, PDF, Excel), AWS key tokens, email tokens, or custom tokens.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Generate tokens",
+          "description": "Create unique tokens for each placement location. Ensure each token can be independently identified when triggered so you know exactly which asset was accessed.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Place tokens strategically",
+          "description": "Distribute tokens in locations where adversaries forage: shared drives, configuration files, browser bookmark files, environment variables, and cloud storage buckets.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Configure alert routing",
+          "description": "Set up alert delivery for token triggers. Include webhook integrations to push alerts to SOC communication channels in real time.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 5,
+          "title": "Create token inventory",
+          "description": "Maintain a registry of all deployed tokens, their locations, types, and expected alert behavior. This inventory is essential for managing token lifecycle.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "filePaths": [
+          "/engineering/line7-backup.cfg"
+        ]
+      }
+    },
+    {
+      "id": "SDF-DT01",
+      "name": "Interaction Tripwire Monitoring",
+      "phase": "detect",
+      "difficulty": "intermediate",
+      "detectionValue": "critical",
+      "timeToImplement": "3-7 days",
+      "costEstimate": "low",
+      "objectiveScore": 12,
+      "mitreTechniqueIds": [
+        "T1046",
+        "T1021"
+      ],
+      "mitreMappings": [
+        {
+          "techniqueId": "T1046",
+          "techniqueName": "Network Service Discovery",
+          "tactic": "Discovery",
+          "relationship": "detects"
+        },
+        {
+          "techniqueId": "T1021",
+          "techniqueName": "Remote Services",
+          "tactic": "Lateral Movement",
+          "relationship": "detects"
+        }
+      ],
+      "implementationSteps": [
+        {
+          "order": 1,
+          "title": "Deploy network monitoring",
+          "description": "Install network flow monitoring and packet capture on all deception network segments. Capture both metadata and full packet content for high-value interactions.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 2,
+          "title": "Configure host-level logging",
+          "description": "Enable comprehensive host logging on all deception assets: system calls, process creation, file access, network connections, and authentication events.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 3,
+          "title": "Set up real-time alerting",
+          "description": "Create alert rules that trigger on any interaction with deception assets. Classify alerts by interaction type and potential severity.",
+          "commands": [],
+          "tools": []
+        },
+        {
+          "order": 4,
+          "title": "Establish alert routing",
+          "description": "Route deception alerts to SOC analysts with appropriate priority. Include enrichment context: which deception asset was contacted, what service was queried, and from what source.",
+          "commands": [],
+          "tools": []
+        }
+      ],
+      "assets": {
+        "hostnames": [],
+        "ipAddresses": [],
+        "urls": [],
+        "filePaths": [],
+        "registryKeys": [],
+        "processNames": [],
+        "userAccounts": [],
+        "emailAddresses": []
+      }
+    }
+  ],
+  "summary": {
+    "totalTechniques": 4,
+    "estimatedCost": "minimal-low",
+    "estimatedTimeWeeks": "2-4",
+    "attackCoverage": 8,
+    "byPhase": [
+      {
+        "phase": "Plan",
+        "count": 0
+      },
+      {
+        "phase": "Prepare",
+        "count": 1
+      },
+      {
+        "phase": "Deploy",
+        "count": 2
+      },
+      {
+        "phase": "Lure",
+        "count": 0
+      },
+      {
+        "phase": "Detect",
+        "count": 1
+      },
+      {
+        "phase": "Analyze",
+        "count": 0
+      },
+      {
+        "phase": "Respond",
+        "count": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "phases": {
+    "host": {
+      "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+      "cpuCores": "8",
+      "dateUtc": "2026-09-11T06:55:22Z",
+      "gitCommitShadowmatrix": "unavailable (git)",
+      "gitCommitWazuhBenchmark": "unavailable (git)",
+      "gitStatusWazuhBenchmarkDirty": "no",
+      "host.json": "",
+      "os": "Microsoft Windows 11 Pro 10.0.26200",
+      "ramMB": "32574",
+      "recordedAtUtc": "2026-09-11T06:55:29Z",
+      "sha256AgentConf": "f96938aaeb537e348745b0c20b4ea966e941d631279d1248bab4af2cde783434",
+      "sha256CalibrationProfile": "fc4412682313f7c0bdd7a12291e1e7d580e948d32b3406c3e078d6ad7dcf4f78",
+      "sha256Decoders": [
+        "562afd4404e2c916fa6b8e9643e57624596ccb3e8f8302c36249833cb7d5df5f  ./shadowmatrix_decoders.xml"
+      ],
+      "sha256GeneratedCdb": [
+        "9b74f7baf922897a5f704b23fec106682637a95e3296a87a916bce6be5a69001  ./compiled-asset-manifest.json",
+        "597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10  ./shadowmatrix-cloud-resources",
+        "e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8  ./shadowmatrix-databases",
+        "c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a  ./shadowmatrix-filepaths",
+        "ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583  ./shadowmatrix-hostnames",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./shadowmatrix-ips",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./shadowmatrix-urls"
+      ],
+      "sha256GeneratedRules": [
+        "f4d4dec7babd8fb16367a503b71bfd845f640e34b82cb9b4c86fd1ee12213ff5  ./logtest-samples/README.md",
+        "da0b3fc3e726bdfbcb86f96541a529b210511b5232215c8beafec391c5fe9ae5  ./logtest-samples/W1-localstack_proxy_json-control.log",
+        "d80007c75978f4dda6fe807460f61b62d9411474324cb6260e7472a69666f700  ./logtest-samples/W1-localstack_proxy_json-positive.log",
+        "81f1d80af5d9f4a3f11e12cffce709af2cfe33b064224fd528a72b14bf8eb6e8  ./logtest-samples/W2-postgresql_jsonlog-control.log",
+        "1b8dcf8afa41e220862d4b74da921604345607f3c0bf1c9abedc691af22d7994  ./logtest-samples/W2-postgresql_jsonlog-positive.log",
+        "d8810d7dd760bffa6055531c7bfff10cbea0e08fa846291cc6e57e1c88511599  ./logtest-samples/W3-bind9_querylog-control.log",
+        "943530128f4dc6b35a9c29d684232f0f5044db71893db53d768778ba6bef2626  ./logtest-samples/W3-bind9_querylog-positive.log",
+        "f150db98403366c176f4e57e98eda92c853d24a37691378364fa239bf2a877e6  ./logtest-samples/W4-wazuh_fim-control.log",
+        "c3879462ed182ebcef6b94a4f2234dbddc1e13eab3664f027749d135a009baf2  ./logtest-samples/W4-wazuh_fim-positive.log",
+        "7130051dbaae0e1b7233b357b10fbfd52f44fc451302f9af8d15174a929ee8c7  ./logtest-samples/W5-linux_auditd-control.log",
+        "d16eaa707325cbb54cd9bf54df85ab91d0ab202c0d59b361a1c6c6f5efe849a7  ./logtest-samples/W5-linux_auditd-positive.log",
+        "f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f  ./shadowmatrix_rules.xml"
+      ],
+      "sha256MinimalPlan": "3752dd3d65271cf0d6099039ee8727639e5d67aec99c22609e064981947f095e",
+      "sha256SensorProvision": "b9a4a8d6021b736f24c5bdf67b67f842e8db646f4f53c9bd43fafc4f568f5390",
+      "sha256TrialManifest": "776e6cc2303b6b63e9c1e4c608e90fb6175a62ff3b486f905fc9907eaab299ce",
+      "vagrant": "Vagrant 2.4.9",
+      "virtualbox": "7.2.6r172322"
+    },
+    "manager": {
+      "alertsJsonExists": "yes",
+      "dateUtc": "2026-09-11T06:55:39Z",
+      "dfH": [
+        "Filesystem                         Size  Used Avail Use% Mounted on",
+        "/dev/mapper/ubuntu--vg-ubuntu--lv   61G   35G   24G  60% /"
+      ],
+      "freeM": [
+        "               total        used        free      shared  buff/cache   available",
+        "Mem:            9942        2938         689           1        6621        7004",
+        "Swap:           2971           0        2971"
+      ],
+      "hostname": "wazuh414-dev",
+      "kernel": "6.8.0-86-generic",
+      "os": "Ubuntu 24.04.3 LTS",
+      "recordedAtUtc": "2026-09-11T06:55:39Z",
+      "rulesetBlock": [
+        "  <ruleset>",
+        "    <!-- Default ruleset -->",
+        "    <decoder_dir>ruleset/decoders</decoder_dir>",
+        "    <rule_dir>ruleset/rules</rule_dir>",
+        "    <rule_exclude>0215-policy_rules.xml</rule_exclude>",
+        "    <list>etc/lists/audit-keys</list>",
+        "    <list>etc/lists/amazon/aws-eventnames</list>",
+        "    <list>etc/lists/security-eventchannel</list>",
+        "    <list>etc/lists/malicious-ioc/malware-hashes</list>",
+        "    <list>etc/lists/malicious-ioc/malicious-ip</list>",
+        "    <list>etc/lists/malicious-ioc/malicious-domains</list>",
+        "    <!-- User-defined ruleset -->",
+        "    <decoder_dir>etc/decoders</decoder_dir>",
+        "    <rule_dir>etc/rules</rule_dir>",
+        "    <!-- SHADOWMATRIX-LISTS-BEGIN (managed by deploy-ruleset.sh; do not edit inside) -->",
+        "    <list>etc/lists/shadowmatrix-cloud-resources</list>",
+        "    <list>etc/lists/shadowmatrix-control-receipts</list>",
+        "    <list>etc/lists/shadowmatrix-databases</list>",
+        "    <list>etc/lists/shadowmatrix-filepaths</list>",
+        "    <list>etc/lists/shadowmatrix-hostnames</list>",
+        "    <!-- SHADOWMATRIX-LISTS-END -->",
+        "  </ruleset>"
+      ],
+      "sensorAgentStatus": "ID: 002, Name: shadowmatrix-linux-sensor, IP: any, Active",
+      "services": "active active active",
+      "sha256EtcDecoders": [
+        "21f5e1ff2ea096f2b1b6acdc1fc25bcac46734614b253f6ad1352d9c2a1c5c13  ./local_decoder.xml",
+        "562afd4404e2c916fa6b8e9643e57624596ccb3e8f8302c36249833cb7d5df5f  ./shadowmatrix_decoders.xml"
+      ],
+      "sha256EtcLists": [
+        "ed80c55808e86c0fc7d30f049180c9f45a24f2c806a18eac0206fa375292ad2c  ./amazon/aws-eventnames",
+        "4d42b87599fae9a51a4aad1d18ccd8657aefcb1fe7948c049b735d3743a7878b  ./amazon/aws-eventnames.cdb",
+        "8b0c715d8f7e0956c38357e83f47f3efa1f4f047f6e5cb095ec2d63cb52edb64  ./amazon/aws-sources",
+        "8cdb3af860c747704501bc3f64849bd72756d19272dfae31a7ac55d1561191e8  ./audit-keys",
+        "cfabfc86896abd5158c384e2a27e12e2f9051c5cebe2d70a2d1e3ef42564fbf4  ./audit-keys.cdb",
+        "67b96a6bac8420d3344721231464ca881ecea232baed969822ce533758c9b4b2  ./malicious-ioc/malicious-domains",
+        "2c74bc53d9d59fe7b9d4a52084e6d47ece90e7eddbdf228f23caa21473b7d4fd  ./malicious-ioc/malicious-domains.cdb",
+        "b116337555463ab395a3b96a2f2a36f79adedbf4b1028cb5109c708f1af7b644  ./malicious-ioc/malicious-ip",
+        "0b43d07247eb0ddc51515835fe6550a9907e6d38d39e0b0183eb9b60d9059980  ./malicious-ioc/malicious-ip.cdb",
+        "4accc6fcbf93570caf2c997a1a8d3712968acca106089773dea4b9c16b2f2538  ./malicious-ioc/malware-hashes",
+        "ba46286f4ece40bb9f06477c3b3e6e49170ecaf8ecac07892212b41ce487703a  ./malicious-ioc/malware-hashes.cdb",
+        "1adf938176f56c62e490106e866cbdcdad046c98c4f8f99b90abdddb4d9bb656  ./security-eventchannel",
+        "8d990d43bd82c4174e6e3f9b4bfd1733dcff238299daf1745c51f5fb58801c30  ./security-eventchannel.cdb",
+        "597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10  ./shadowmatrix-cloud-resources",
+        "d3213a0a10c1924d7341b8382780ffb81fb2566d1185ace5622900213b68b803  ./shadowmatrix-cloud-resources.cdb",
+        "5521a5e29c3caa838d46d427ae58a458a8b24c75fbfa02f4857fc977d14fe4e5  ./shadowmatrix-control-receipts",
+        "af6cd70d5d5aca9a8b55f84251bd8d98418d788263cd7c77d4bef979e6f20c8f  ./shadowmatrix-control-receipts.cdb",
+        "e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8  ./shadowmatrix-databases",
+        "a8575bdb04c9f6eb15157c44c46f856c6c0b374f85f635badc5a61393d1c15dd  ./shadowmatrix-databases.cdb",
+        "c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a  ./shadowmatrix-filepaths",
+        "722e7f28d57ea01c2cec396e4dbeabe0e575c5cddf19fbfb23f287e8c804f12a  ./shadowmatrix-filepaths.cdb",
+        "ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583  ./shadowmatrix-hostnames",
+        "8bd2e41fbf1a491621a5134abf4fee46a06a39d18c62263a18713160dcbfdaa6  ./shadowmatrix-hostnames.cdb"
+      ],
+      "sha256EtcRules": [
+        "991dc926bd2e3aec88bd79be1c8b458777f64f489b3e6524e682ac33620425f4  ./local_rules.xml",
+        "96b001172d34bb6f773aebdf928030de19a222354e8a08bf1b6c33ff5c6841c3  ./shadowmatrix_control_receipts.xml",
+        "f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f  ./shadowmatrix_rules.xml"
+      ],
+      "sha256OssecConf": "59abd805e42846822957048e3ed543a654b02dfea8f49ef87e84edac4baf7cce",
+      "sha256StockRulesetCount": "361",
+      "sha256StockRulesetDigest": "949b999f9fec3bb56dfd7eb2c85472430f5ef4cb92381405d8d863791fe1145a",
+      "timedatectl": [
+        "               Local time: Fri 2026-09-11 06:55:39 UTC",
+        "           Universal time: Fri 2026-09-11 06:55:39 UTC",
+        "                 RTC time: Fri 2026-09-11 06:55:38",
+        "                Time zone: Etc/UTC (UTC, +0000)",
+        "System clock synchronized: yes",
+        "              NTP service: active",
+        "          RTC in local TZ: no"
+      ],
+      "wazuhControlInfo": [
+        "WAZUH_VERSION=\"v4.14.7\"",
+        "WAZUH_REVISION=\"rc1\"",
+        "WAZUH_TYPE=\"server\""
+      ],
+      "wazuhDashboardPkg": "4.14.7-1",
+      "wazuhIndexerPkg": "4.14.7-1",
+      "wazuhManagerPkg": "4.14.7-1"
+    },
+    "sensor": {
+      "assetStat": [
+        "/opt/shadowmatrix-wazuh-lab/fim/control-notes.txt 126 1789109607 644",
+        "/opt/shadowmatrix-wazuh-lab/fim/decoy-payroll-2026.xlsx 225 1789109597 644",
+        "/opt/shadowmatrix-wazuh-lab/audit/control-readme.txt 130 1789073158 644",
+        "/opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key 209 1789073158 644"
+      ],
+      "auditRules": [
+        "-w /opt/shadowmatrix-wazuh-lab/audit/decoy-ssh-backup.key -p r -k shadowmatrix_read",
+        "-w /opt/shadowmatrix-wazuh-lab/audit/control-readme.txt -p r -k shadowmatrix_read"
+      ],
+      "auditdPkg": "1:3.1.2-2.1build1.1",
+      "bind9Pkg": "1:9.18.39-0ubuntu0.24.04.7",
+      "composePlugin": "5.5.1",
+      "containers": [
+        "shadowmatrix-postgres postgres:16-alpine Up 8 hours (healthy) 127.0.0.1:15432->5432/tcp",
+        "shadowmatrix-localstack-proxy nginx:1.27-alpine Up 8 hours 80/tcp, 127.0.0.1:18080->18080/tcp",
+        "shadowmatrix-localstack localstack/localstack:4.14.0 Up 8 hours (healthy) 4510-4559/tcp, 5678/tcp, 127.0.0.1:4566->4566/tcp"
+      ],
+      "dateUtc": "2026-09-11T06:55:49Z",
+      "dockerPkg": "5:29.8.0-1~ubuntu.24.04~noble",
+      "dockerServer": "29.8.0",
+      "hostname": "shadowmatrix-linux-sensor",
+      "imageDigests": [
+        "localstack/localstack:4.14.0 localstack/localstack@sha256:3ebc37595918b8accb852f8048fef2aff047d465167edd655528065b07bc364a",
+        "nginx:1.27-alpine nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
+        "postgres:16-alpine postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685"
+      ],
+      "ipv4": [
+        "lo 127.0.0.1/8",
+        "eth0 10.0.2.15/24",
+        "eth1 192.168.56.24/24",
+        "docker0 172.17.0.1/16",
+        "br-891359999b57 172.18.0.1/16",
+        "br-cada52df8167 172.19.0.1/16"
+      ],
+      "kernel": "6.8.0-86-generic",
+      "listeners": [
+        "udp 192.168.56.24:1053 users:((\"named\",pid=734,fd=34))",
+        "udp 192.168.56.24:1053 users:((\"named\",pid=734,fd=35))",
+        "udp 127.0.0.1:1053 users:((\"named\",pid=734,fd=29))",
+        "udp 127.0.0.1:1053 users:((\"named\",pid=734,fd=28))",
+        "udp 127.0.0.54:53 users:((\"systemd-resolve\",pid=587,fd=16))",
+        "udp 127.0.0.53%lo:53 users:((\"systemd-resolve\",pid=587,fd=14))",
+        "udp 10.0.2.15%eth0:68 users:((\"systemd-network\",pid=573,fd=25))",
+        "tcp 192.168.56.24:1053 users:((\"named\",pid=734,fd=36))",
+        "tcp 192.168.56.24:1053 users:((\"named\",pid=734,fd=37))",
+        "tcp 127.0.0.1:4566 users:((\"docker-proxy\",pid=2597,fd=8))",
+        "tcp 127.0.0.1:1053 users:((\"named\",pid=734,fd=32))",
+        "tcp 127.0.0.1:1053 users:((\"named\",pid=734,fd=30))",
+        "tcp 127.0.0.1:15432 users:((\"docker-proxy\",pid=2567,fd=8))",
+        "tcp 127.0.0.1:953 users:((\"named\",pid=734,fd=38))",
+        "tcp 127.0.0.1:953 users:((\"named\",pid=734,fd=39))",
+        "tcp 0.0.0.0:22 users:((\"sshd\",pid=937,fd=3),(\"systemd\",pid=1,fd=229))",
+        "tcp 127.0.0.1:18080 users:((\"docker-proxy\",pid=2530,fd=8))",
+        "tcp 127.0.0.53%lo:53 users:((\"systemd-resolve\",pid=587,fd=15))",
+        "tcp 127.0.0.54:53 users:((\"systemd-resolve\",pid=587,fd=17))",
+        "tcp [::1]:953 users:((\"named\",pid=734,fd=41))",
+        "tcp [::1]:953 users:((\"named\",pid=734,fd=40))",
+        "tcp [::]:22 users:((\"sshd\",pid=937,fd=4),(\"systemd\",pid=1,fd=230))"
+      ],
+      "localstackVersion": "4.14.0:3d5a0c70e",
+      "named": "BIND 9.18.39-0ubuntu0.24.04.7-Ubuntu (Extended Support Version) <id:>",
+      "os": "Ubuntu 24.04.3 LTS",
+      "postgresClientPkg": "16+257build1.1",
+      "postgresServer": "postgres (PostgreSQL) 16.15",
+      "provisionVersions": {
+        "auditd": {
+          "package": "1:3.1.2-2.1build1.1"
+        },
+        "awscli": "no-apt-candidate (python3 urllib unsigned path-style requests are used instead)",
+        "bind9": {
+          "named": "BIND 9.18.39-0ubuntu0.24.04.7-Ubuntu (Extended Support Version) <id:>",
+          "package": "1:9.18.39-0ubuntu0.24.04.7"
+        },
+        "docker": {
+          "composePlugin": "5.5.1",
+          "package": "5:29.8.0-1~ubuntu.24.04~noble",
+          "pinnedVersion": "5:29.8.0-1~ubuntu.24.04~noble",
+          "server": "29.8.0"
+        },
+        "host": {
+          "hostname": "shadowmatrix-linux-sensor",
+          "kernel": "6.8.0-86-generic",
+          "managerIp": "192.168.56.21",
+          "os": "Ubuntu 24.04.3 LTS",
+          "sensorIp": "192.168.56.24"
+        },
+        "images": {
+          "localstack/localstack:4.14.0": "localstack/localstack@sha256:3ebc37595918b8accb852f8048fef2aff047d465167edd655528065b07bc364a",
+          "nginx:1.27-alpine": "nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
+          "postgres:16-alpine": "postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685"
+        },
+        "localstack": {
+          "reportedVersion": "4.14.0:3d5a0c70e"
+        },
+        "nginx": {
+          "reportedVersion": "nginx/1.27.5"
+        },
+        "postgres": {
+          "clientPackage": "16+257build1.1",
+          "server": "postgres (PostgreSQL) 16.15"
+        },
+        "python3": "Python 3.12.3",
+        "recordedAtUtc": "2026-09-11T06:39:59Z",
+        "wazuhAgent": {
+          "agentName": "shadowmatrix-linux-sensor",
+          "package": "4.14.7-1"
+        }
+      },
+      "recordedAtUtc": "2026-09-11T06:55:51Z",
+      "sha256AgentOssecConf": "808594279b5433c0a120c965717432e6e5885a8632ac735652d27b540faf2954",
+      "timedatectl": [
+        "               Local time: Fri 2026-09-11 06:55:49 UTC",
+        "           Universal time: Fri 2026-09-11 06:55:49 UTC",
+        "                 RTC time: Fri 2026-09-11 06:55:56",
+        "                Time zone: UTC (UTC, +0000)",
+        "System clock synchronized: yes",
+        "              NTP service: active",
+        "          RTC in local TZ: no"
+      ],
+      "wazuhAgentPkg": "4.14.7-1",
+      "wazuhAgentState": [
+        "status='connected'",
+        "last_keepalive='2026-09-11 06:55:35'",
+        "last_ack='2026-09-11 06:55:35'"
+      ]
+    }
+  },
+  "runId": "wazuh-20260911T065500Z",
+  "schema": "shadowmatrix-environment-v1"
+}

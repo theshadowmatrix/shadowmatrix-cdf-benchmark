@@ -1,0 +1,11 @@
+6d9bc3f2ce9b83ffd463554c7699f3510b49e54afac3a8b489e04265b02d7638 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/inputs/noise-manifest.json
+05af2ab72102302a895a0a86d991c413ef52b6150318cc688eefc5aa29e6c028 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/interactions/run_noise.py
+aba880ec3ca249bd1d63efeaeac26bf5034ce11482cef81dde8a44dd2efeef2b */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/experiment/score_noise.py
+3c60bab1bd8d69e6cb9c43d04e420f469a5ed7e8c7878a3f1dd7bd146abd1bcb */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/docs/NOISE_PROTOCOL.md
+f4862077626144d3899d733f21ed695edb5428c9a2b6a9d26abbe91cb104358f */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/rules/shadowmatrix_rules.xml
+597ffb75fe07a26806e3278d3ac91546f2c0cc71b40a25101dc84fb16e67de10 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-cloud-resources
+e7afe8d6ab4add9f5bb4276ba36259842eaee996580255919b8b41c4bfe2abf8 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-databases
+c6663ee56d898df5c34636491c295b13262c37896f0a10c36661cca531b77c4a */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-filepaths
+ce07e1bb55ae01e9ad362df806ccf9ea7243e3a2f3d74f96520f6a49960b9583 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-hostnames
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-ips
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 */c/Users/Chris/Documents/shadowmatrix/wazuh-benchmark/config/cdb/shadowmatrix-urls

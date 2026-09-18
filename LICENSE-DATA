@@ -1,0 +1,31 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 Samson Idowu, Abung Ofuka, Ifeanyi Onyia-Odike and Christian Bassey
+
+This file covers the non-software content of this repository: the protocol
+documents, runbook, README and other documentation, the recorded experiment
+results and raw evidence files, the screenshots, and the static validation
+outputs. Source code and configuration are covered separately by the Apache
+License 2.0 in LICENSE.
+
+That content is licensed under the Creative Commons Attribution 4.0
+International Public License. You are free to share and adapt it for any
+purpose, including commercially, provided you give appropriate credit, link to
+the licence, and indicate whether you made changes.
+
+The full legal code is published by Creative Commons at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+A plain-language summary is at:
+
+    https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution:
+
+    Idowu, S.; Ofuka, A.; Onyia-Odike, I.; Bassey, C. ShadowMatrix CDF benchmark
+    and reproducibility package, release v1.0-jcp-submission. Licensed under
+    CC BY 4.0.
+
+Third-party software referenced or configured here, including Wazuh,
+LocalStack, PostgreSQL, BIND9 and Vagrant, remains under its own licence terms.

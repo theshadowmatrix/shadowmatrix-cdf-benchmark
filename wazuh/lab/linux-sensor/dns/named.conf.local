@@ -1,0 +1,9 @@
+// ShadowMatrix authoritative zone (CONTRACT.md section 2/3).
+// Installed by provision.sh as /etc/bind/named.conf.local.
+zone "shadow.test" {
+    type primary;
+    file "/etc/bind/db.shadow.test";
+    allow-query { 127.0.0.1; 192.168.56.0/24; };
+    allow-transfer { none; };
+    allow-update { none; };
+};
