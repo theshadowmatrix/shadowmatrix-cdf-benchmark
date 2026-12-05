@@ -1,0 +1,6 @@
+﻿Class,Executions,Deception alerts,False-positive executions,Interpretation
+A: near-miss values,46,4,2,Both false-positive executions were ls -la directory listings in W5
+B: scanner and enumeration traffic,86,0,0,No deception alert
+C: routine administration,48,4,2,Both false-positive executions included ls -la in W5
+A-C total,180,8,4,176/180 executions were silent; criterion not met
+D: benign actions touching a decoy,4,6,Not applicable,Alert expected by design in 4/4 executions

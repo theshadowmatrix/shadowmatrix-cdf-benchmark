@@ -42,7 +42,7 @@ Both runs are reported in full, including the deviations, the superseded run and
 python verify_checksums.py
 ```
 
-Expect `Verification passed: 173 files matched checksums.sha256.` Run it before relying on anything here. Each measured run also carries its own nested `checksums.sha256` and `inputs.sha256`, so evidence files can be checked independently of the repository manifest.
+Expect `Verification passed: 182 files matched checksums.sha256.` Run it before relying on anything here. Each measured run also carries its own nested `checksums.sha256` and `inputs.sha256`, so evidence files can be checked independently of the repository manifest.
 
 ## Where to start
 
@@ -71,3 +71,7 @@ Source code and configuration are released under the Apache License, Version 2.0
 ## Scope reminder for contributors
 
 This repository is a frozen record of a published evaluation. Changes to any file under `results/` would break both the nested run checksums and the repository manifest, so those files should be treated as read-only. Corrections to the protocols, adapter or tooling are welcome as issues or pull requests, and any accepted change requires the repository manifest to be regenerated.
+
+## Journal supplementary materials
+
+The [supplementary appendix](supplementary/ShadowMatrix_CDF_Supplementary_Appendix.md), editable tables and [complete TIIS archive](supplementary/TIIS-supplement.zip) are available in `supplementary/`. The archive preserves its own package layout and checksum manifest.

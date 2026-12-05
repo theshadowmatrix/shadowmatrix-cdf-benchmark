@@ -1,0 +1,7 @@
+﻿Family,Executions,Deception alerts,False-positive executions,Expected needle telemetry observed
+W1: LocalStack S3 through proxy log,62,0,0,60/60
+W2: PostgreSQL JSON log,32,0,0,24/32
+W3: BIND9 query log,52,0,0,52/52
+W4: Wazuh file integrity monitoring,20,0,0,14/16
+W5: Linux Audit,14,8,4,10/4
+Total,180,8,4,160/164
